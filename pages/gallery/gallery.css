@@ -1,84 +1,75 @@
+/* pages/gallery/gallery.css
+   Estilos exclusivos de Gallery. Solo tokens de styles/variables.css.
+   Reglas de M_17_Design.md sección 8: sin degradados, sin emojis, sin etiquetas sobre titulares,
+   sin animaciones atadas al scroll. Fuentes: var(--font-serif) / var(--font-sans). */
 
-/* === RESETEO Y BASE === */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-    }
-.org-t {
-  width: 94vw;
-  height: 100%;
-  display: block;
-  text-align: center;
-  margin: auto;
-  margin-top: 10vw;
-} 
-.org-t h2{
-  margin: auto;
-  width: 45vw;
-  font-size: 4vw;
-  color: #111666;
-  text-align: center;
-  margin-bottom: 1.8vw;
-}
-.org-t p{
-  width: 70vw;
-  text-align: justify; 
-  margin: auto;
-  font-size: 2vw;
-}
-.grid {
-  display: grid;
-  grid-template-columns:  auto auto;
-  margin: auto;
-  position: relative;
-  height: 100%;
-  margin-top: 20px;
-  margin-bottom: 10vw;
-}
-.cell {
-  position: relative;
-  height: 24vw;
-  padding-inline: 1.5vw;
-  padding-bottom: 1vw;
-  text-align: center;
-  display: grid;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: -15vw;
-}
-#right {
-  margin-top: 10vw; 
-  margin-bottom: -10vw;
-}
-.cell  img {
-  width: 44vw;
-  margin: auto;
-  border-radius: 1vw;
-  cursor: pointer;
+.gallery { font-family: var(--font-serif); color: var(--munio-navy); }
+.gallery__wrap { inline-size: min(100% - 2 * var(--gutter), var(--max-w)); margin-inline: auto; }
+.gallery p, .gallery h1, .gallery h2, .gallery h3 { margin: 0; }
+.gallery img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+/* ---------- 1. Portada: titular a la izquierda, carrusel a la derecha (sangra al borde) ---------- */
+.reel { --gl-text: var(--munio-navy); /* color de las letras sobre las fotos: cambiar a #000 o var(--munio-paper) */
+  display: grid; gap: 1.5rem; align-content: center; padding-block: clamp(1.5rem, 4vw, 2.5rem); }
+.reel__text { padding-inline: var(--gutter); }
+.reel__title { font: 400 clamp(2.75rem, 7vw, 5rem)/1.05 var(--font-serif); letter-spacing: -0.01em; }
+.gallery .reel__lead { margin-block-start: 1rem; max-inline-size: 26rem; line-height: 1.65; color: var(--munio-muted); font-size: clamp(1rem, 1.6vw, 1.125rem); }
+
+.reel__viewport { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; cursor: grab; }
+.reel__viewport::-webkit-scrollbar { display: none; }
+.reel__viewport.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.reel__viewport:focus-visible { outline: 2px solid var(--munio-navy); outline-offset: 2px; }
+.reel__track { display: flex; gap: 1rem; margin: 0; padding: 0 var(--gutter); list-style: none; inline-size: max-content; }
+.reel__item { flex: none; inline-size: clamp(11rem, 62vw, 15rem); scroll-snap-align: start; }
+
+/* Tarjeta: foto sin placa; título y subtítulo dentro de la imagen (como High Commands) */
+.card { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 0.125rem; color: var(--gl-text); text-decoration: none; background: rgb(21 27 79 / 0.08); user-select: none; -webkit-user-drag: none; }
+.card img { position: absolute; inset: 0; transition: transform 0.4s ease; -webkit-user-drag: none; }
+.card__info { position: absolute; inset-inline: 0; inset-block-end: 0; display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem; }
+.card__title { font: 400 1.375rem/1.2 var(--font-serif); }
+.card__sub { font: 400 0.8125rem/1.3 var(--font-sans); }
+.card:hover img { transform: scale(1.03); }
+.card:focus-visible { outline: 2px solid var(--munio-navy); outline-offset: 3px; }
+
+/* Escritorio: la portada ocupa el 75% de la pantalla (header incluido); el margen izquierdo va en .reel
+   (así la columna de texto no se aprieta en pantallas anchas o con zoom al 80% o menos) */
+@media (min-width: 48rem) {
+  .reel {
+    grid-template-columns: minmax(16rem, 26rem) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3rem);
+    block-size: calc(75svh - var(--header-offset)); min-block-size: 24rem; box-sizing: border-box;
+    padding-block: 1.5rem; padding-inline-start: max(var(--gutter), calc((100% - var(--max-w)) / 2));
+  }
+  .reel__text { padding-inline: 0; }
+  .reel__viewport { block-size: 100%; }
+  .reel__track { block-size: 100%; align-items: center; padding-inline: 0 var(--gutter); }
+  .reel__item { inline-size: auto; block-size: min(100%, 30rem); aspect-ratio: 3 / 4; }
+  .card { block-size: 100%; aspect-ratio: auto; }
 }
 
-@media (max-width: 750px){
-  .org-t h2{
-    font-size: 10vw;
-  }
-  .org-t p{
-    font-size: 3.5vw;
-    margin-bottom: 10vw;
-    width: 80vw;
-  }
-  .grid {
-    grid-template-columns: auto;
-    margin-top: 20px;
-  }
-.cell {
-    height: 53vw;
-    margin-block: -7vw;
-    /*margin-top: -9vw;
-    margin-bottom: -9vw;*/
-  }
-  #right {margin-top: -7vw;}
+/* ---------- 2. Agradecimientos + bento (inspirado en la cuadrícula de Santorini) ---------- */
+.thanks { padding-block: clamp(1.5rem, 3vw, 2rem) clamp(2rem, 5vw, 3.5rem); }
+.gallery .thanks__title { margin-block-end: clamp(1rem, 2.5vw, 1.5rem); font: 400 clamp(1.5rem, 3.4vw, 2.25rem)/1.15 var(--font-serif); text-wrap: balance; }
 
-.cell img {
-    width: 82vw;
-  }
+.bento {
+  display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(8rem, auto);
+  grid-template-areas: "a a" "a a" "b b" "c e" "d d" "f g" "h h";
 }
+.tile { position: relative; margin: 0; overflow: hidden; border-radius: 0.125rem; background: rgb(21 27 79 / 0.08); }
+.tile > img { position: absolute; inset: 0; }
+.tile--a { grid-area: a; } .tile--b { grid-area: b; } .tile--c { grid-area: c; } .tile--d { grid-area: d; }
+.tile--e { grid-area: e; } .tile--f { grid-area: f; } .tile--g { grid-area: g; } .tile--h { grid-area: h; }
+.tile--text { display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: 1.25rem 1.5rem; background: var(--munio-navy); color: var(--munio-paper); }
+.tile--text h3 { font: 400 1.375rem/1.2 var(--font-serif); }
+.tile--text p { font: 400 0.875rem/1.55 var(--font-sans); opacity: 0.85; }
+.tile--text ul { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; font: 400 0.875rem/1.4 var(--font-sans); opacity: 0.9; }
+
+/* Escritorio: 4 columnas x 3 filas
+   a a b c
+   d e f c
+   h h f g */
+@media (min-width: 48rem) {
+  .bento { gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(clamp(9rem, 12vw, 11rem), auto);
+    grid-template-areas: "a a b c" "d e f c" "h h f g"; }
+}
+
+@media (prefers-reduced-motion: reduce) { .card img { transition: none; } .card:hover img { transform: none; } }

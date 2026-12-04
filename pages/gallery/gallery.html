@@ -1,89 +1,153 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="../../">
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Gallery | MUNIO</title>
-   <link rel="shortcut icon" type="x-icon" href="../all.photos/logo-window.png">
-   <link rel="stylesheet" href="../nb_footer.css">
-   <link rel="stylesheet" href="gallery.css">
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | MUNIO XVII</title>
+  <meta name="description" content="Photo archive of MUNIO XVII, organized by day, plus thanks to our staff and photography team.">
+  <meta name="theme-color" content="#FDFCF9">
+  <link rel="icon" href="../../assets/logo-window.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap">
+
+  <!-- Orden: tokens -> base -> componentes globales -> página. Rutas desde pages/gallery/ -->
+  <link rel="stylesheet" href="../../styles/variables.css">
+  <link rel="stylesheet" href="../../styles/global.css">
+  <link rel="stylesheet" href="../../shared/css/header.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="../../shared/css/footer.css">
+  <link rel="stylesheet" href="gallery.css">
+
+  <script src="../../shared/js/include.js" defer></script>
+  <script src="../../shared/js/header.js" defer></script>
+  <script src="gallery.js" defer></script>
 </head>
+
 <body>
-  <script>
-    function openNav() {
-      document.getElementById("menu").style.height = "100%";
-    }
-    function closeNav() {
-      document.getElementById("menu").style.height = "0%";
-    }
-</script>
-  <section class="container">
-    <img class="bar" src="../all.photos/navbar.png" alt="">
-    <div class="navbar">
-      <a href="../gallery/gallery.html">&nbsp Gallery  &nbsp</a>
-      <a href="../how_to_mun/htm.html" >&nbsp How to MUN &nbsp</a>
-          <a href="../index.html" class="centre"> &nbsp    &nbsp</a>
-          <a href="../committees/cmts.html">&nbsp Committees &nbsp</a>
-          <!--<a href="../sign_up/s_up.html">&nbsp Sign Up &nbsp</a> -->
-          <a class="smedia" target="_blank" href="https://www.instagram.com/munio.official/"><i class="fab fa-instagram fa-lg"></i></a>
-          <a class="smedia" target="_blank" href="https://www.tiktok.com/@munio.official"><i class="fab fa-tiktok fa-lg"></i></a>
-          <a class="smedia" target="_blank" href="https://mail.google.com/mail/?view=cm&fs=1&to=munio@ioriente.edu.mx"><i class="fa-regular fa-envelope fa-lg"></i></a>    
-    </div>
-  </section>
-    
-  <section class="menu-top"> 
-    <a href="../index.html"><img src="../all.photos/16-navbar.png" width="100%"></a>
-    <img id="small-navbar"   src="../all.photos/small-navbar.png" width="100%">
-    <span id="icon" onclick="openNav()">&#9776;</span>
-  </section>
-  <section id="menu">
-    <a class="closebtn" onclick="closeNav()">&times;</a>
-    <article class="menu-content">
-      <a href="../index.html">Home</a>
-      <a href="../how_to_mun/htm.html">How to MUN</a>
-      <a href="../committees/cmts.html">Committees</a>
-      <!--<a href="sign_up/s_up.html">Sign Up</a>-->
-      <a href="../gallery/gallery.html">Gallery</a>   
-      <a class="sm" target="_blank" href="https://www.instagram.com/munio.official/"><i class="fab fa-instagram fa-lg"></i></a>
-      <a class="sm" target="_blank" href="https://www.tiktok.com/@munio.official"><i class="fab fa-tiktok fa-lg"></i></a>
-    </article>
-  </section>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-include="shared/components/header.html" class="header-slot"></div>
 
-  <section class="org-t">
-    <h2>Gallery</h2>
-    <p>
-      Thanks to the photographers of MUNIO’s staff team, in this section you can find pictures of the different activities that have taken place during the model.    
-      <br>
-      Al igual agradecemos el apoyo y participación en este modelo al fotografo Davo Montiel y su equipo.  <a href="https://www.davomontiel.com" target="_blank">www.davomontiel.com</a>
-      <br>
-      En este <a href="https://davomontiel.smugmug.com/Escolar/ORIENTE/MUNIO/n-Kf8CGV" target="_blank">link</a> podras ver las fotografías de Davo Montiel durante el modelo.
-    </p>
-    <section class="grid">
-   <div class="cell" >
-       <a href="https://drive.google.com/drive/folders/1FDVNF6iWazac8mVMFmUg16RiKYJL-L9R?usp=sharing" target="_blank">
-      <img src="gallery_photos/gallery_3.png" alt="MUNIO" width="100%"></a>
+    <main id="main" class="gallery">
+
+    <!-- 1. Portada (75% de la pantalla): titular + carrusel de días -->
+    <section class="reel" aria-labelledby="gallery-title">
+      <div class="reel__text">
+        <h1 id="gallery-title" class="reel__title">Moments</h1>
+        <p class="reel__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin elementum metus eu enim rhoncus posuere.</p>
       </div>
-     
-    <div class="cell"id="right">
-       <a href="https://drive.google.com/drive/folders/1ppJqMRhUFw4babjcoy_GpxIEKwhI2NHh?usp=sharing" target="_blank">
-       <img src="gallery_photos/gallery_2.png" alt="MINIMUN" width="100%"></a>
-     </div>
-    <div class="cell">
-       <a href="https://drive.google.com/drive/folders/19TLJG6gaPWXgI4mJcwEScU2Ah4SlORkR?usp=sharing" target="_blank">
-      <img src="gallery_photos/gallery_1.png" alt="WORKSHOPS" width="100%"></a>
+      <div class="reel__viewport" tabindex="0" role="region" aria-label="Photo folders by day" data-reel>
+        <ul class="reel__track">
+          <li class="reel__item">
+            <a class="card" href="#"><!-- TODO: enlace a la carpeta de fotos del día -->
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23DDE1F0'/%3E%3C/svg%3E" alt="Placeholder cover for day 1" width="300" height="400" loading="lazy" decoding="async" draggable="false">
+              <span class="card__info">
+                <span class="card__title">Lorem ipsum dolor</span>
+                <span class="card__sub">00 Month 0000 · 00 photos</span>
+              </span>
+            </a>
+          </li>
+          <li class="reel__item">
+            <a class="card" href="#"><!-- TODO: enlace a la carpeta de fotos del día -->
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23CED4E9'/%3E%3C/svg%3E" alt="Placeholder cover for day 2" width="300" height="400" loading="lazy" decoding="async" draggable="false">
+              <span class="card__info">
+                <span class="card__title">Lorem ipsum dolor</span>
+                <span class="card__sub">00 Month 0000 · 00 photos</span>
+              </span>
+            </a>
+          </li>
+          <li class="reel__item">
+            <a class="card" href="#"><!-- TODO: enlace a la carpeta de fotos del día -->
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23E6E8F3'/%3E%3C/svg%3E" alt="Placeholder cover for day 3" width="300" height="400" loading="lazy" decoding="async" draggable="false">
+              <span class="card__info">
+                <span class="card__title">Lorem ipsum dolor</span>
+                <span class="card__sub">00 Month 0000 · 00 photos</span>
+              </span>
+            </a>
+          </li>
+          <li class="reel__item">
+            <a class="card" href="#"><!-- TODO: enlace a la carpeta de fotos del día -->
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23D3D8EC'/%3E%3C/svg%3E" alt="Placeholder cover for day 4" width="300" height="400" loading="lazy" decoding="async" draggable="false">
+              <span class="card__info">
+                <span class="card__title">Lorem ipsum dolor</span>
+                <span class="card__sub">00 Month 0000 · 00 photos</span>
+              </span>
+            </a>
+          </li>
+          <li class="reel__item">
+            <a class="card" href="#"><!-- TODO: enlace a la carpeta de fotos del día -->
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23DADFEF'/%3E%3C/svg%3E" alt="Placeholder cover for day 5" width="300" height="400" loading="lazy" decoding="async" draggable="false">
+              <span class="card__info">
+                <span class="card__title">Lorem ipsum dolor</span>
+                <span class="card__sub">00 Month 0000 · 00 photos</span>
+              </span>
+            </a>
+          </li>
+          <li class="reel__item">
+            <a class="card" href="#"><!-- TODO: enlace a la carpeta de fotos del día -->
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23D0D6EB'/%3E%3C/svg%3E" alt="Placeholder cover for day 6" width="300" height="400" loading="lazy" decoding="async" draggable="false">
+              <span class="card__info">
+                <span class="card__title">Lorem ipsum dolor</span>
+                <span class="card__sub">00 Month 0000 · 00 photos</span>
+              </span>
+            </a>
+          </li>
+          <li class="reel__item">
+            <a class="card" href="#"><!-- TODO: enlace a la carpeta de fotos del día -->
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23E2E5F2'/%3E%3C/svg%3E" alt="Placeholder cover for day 7" width="300" height="400" loading="lazy" decoding="async" draggable="false">
+              <span class="card__info">
+                <span class="card__title">Lorem ipsum dolor</span>
+                <span class="card__sub">00 Month 0000 · 00 photos</span>
+              </span>
+            </a>
+          </li>
+          <li class="reel__item">
+            <a class="card" href="#"><!-- TODO: enlace a la carpeta de fotos del día -->
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23D7DCEE'/%3E%3C/svg%3E" alt="Placeholder cover for day 8" width="300" height="400" loading="lazy" decoding="async" draggable="false">
+              <span class="card__info">
+                <span class="card__title">Lorem ipsum dolor</span>
+                <span class="card__sub">00 Month 0000 · 00 photos</span>
+              </span>
+            </a>
+          </li>
+        </ul>
       </div>
-      
-  </section>
-</section>
-<br><br>
+    </section>
 
-<footer>
-  <section>
-    <a href="https://ioriente.edu.mx/es/privacy">Aviso de privacidad</a>
-    <img src="../all.photos/logo_MUNIO.png"> <img src="../all.photos/Logo_IO.png">
-  </section>
-</footer> 
+    <!-- 2. Agradecimientos y equipo de foto/video: bento grid -->
+    <section class="thanks" aria-labelledby="thanks-title">
+      <div class="gallery__wrap">
+        <h2 id="thanks-title" class="thanks__title">Thanks to our staff and Photography team</h2>
 
+        <div class="bento">
+          <figure class="tile tile--a"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23D3D8EC'/%3E%3C/svg%3E" alt="Placeholder photo of the model" width="400" height="300" loading="lazy" decoding="async"></figure>
+          <div class="tile tile--b tile--text">
+            <h3>Photography</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          </div>
+          <figure class="tile tile--c"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 3'%3E%3Crect width='2' height='3' fill='%23DADFEF'/%3E%3C/svg%3E" alt="Placeholder photo of the model" width="200" height="300" loading="lazy" decoding="async"></figure>
+          <div class="tile tile--d tile--text">
+            <h3>Acknowledgments</h3>
+            <ul>
+              <li>Lorem Ipsum</li>
+              <li>Dolor Sit Amet</li>
+              <li>Consectetur Elit</li>
+            </ul>
+          </div>
+          <figure class="tile tile--e"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23E6E8F3'/%3E%3C/svg%3E" alt="Placeholder photo of the team" width="100" height="100" loading="lazy" decoding="async"></figure>
+          <figure class="tile tile--f"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 3'%3E%3Crect width='2' height='3' fill='%23CED4E9'/%3E%3C/svg%3E" alt="Placeholder photo of the team" width="200" height="300" loading="lazy" decoding="async"></figure>
+          <div class="tile tile--h tile--text">
+            <h3>Video team</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin elementum metus eu enim rhoncus posuere.</p>
+          </div>
+          <figure class="tile tile--g"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23D7DCEE'/%3E%3C/svg%3E" alt="Placeholder photo of the model" width="100" height="100" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-include="shared/components/footer.html" class="footer-slot"></div>
 </body>
-</html>   
+</html>
