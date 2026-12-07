@@ -20,3 +20,22 @@
 }
 .btn-primary:hover { background: transparent; color: var(--munio-navy); }
 .btn-primary:focus-visible { outline: 2px solid var(--munio-navy); outline-offset: 3px; }
+
+/* ---------- Video cover (shared) ----------
+   Cover image with a play icon that opens the video on YouTube in a new tab
+   (the videos have music, so YouTube blocks embedding them).
+   Used in About Us, Committees and Home. Variant --over: transparent layer on top of an image that already exists (Home hero). */
+.vcover { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.125rem; background: var(--munio-navy); color: var(--munio-paper); }
+.vcover__img { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 0; }
+.vcover::after { content: ""; position: absolute; inset: 0; background: rgb(21 27 79 / 0.25); pointer-events: none; }
+.vcover__play { position: absolute; z-index: 1; inset: 0; margin: auto; display: grid; place-items: center; inline-size: 7rem; block-size: 7rem; padding-inline-start: 0.4rem; transition: color 0.2s ease; }
+.vcover__play svg { inline-size: clamp(3.5rem, 12vw, 6rem); block-size: clamp(3.5rem, 12vw, 6rem); }
+.vcover:hover .vcover__play { color: var(--munio-navy); }
+.vcover:focus-visible { outline: 2px solid var(--munio-navy); outline-offset: 3px; }
+
+.vcover--over { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; background: none; }
+.vcover--over:focus-visible { outline-offset: -4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vcover__play { transition: none; }
+}

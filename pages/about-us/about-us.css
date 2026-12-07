@@ -23,22 +23,8 @@
 .leaders { padding-block: clamp(3rem, 8vw, 5.5rem); }
 .leaders .title { margin-block-end: clamp(1.25rem, 3vw, 2rem); }
 
-/* Portada de video (izquierda) + texto de bienvenida (derecha) */
+/* Video (izquierda) + texto de bienvenida (derecha). Solo el iframe de YouTube, sin portada ni botón */
 .leaders__intro { display: grid; gap: 1.5rem; align-items: center; margin-block-end: clamp(2rem, 5vw, 3.5rem); }
-.hcover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.125rem; background: var(--munio-navy); }
-.hcover__img { position: absolute; inset: 0; block-size: 100%; border-radius: 0; }
-.hcover video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; background: var(--munio-navy); }
-.hcover::after { content: ""; position: absolute; inset: 0; background: rgb(21 27 79 / 0.25); pointer-events: none; }
-.hcover__play {
-  position: absolute; z-index: 1; inset: 0; margin: auto; display: grid; place-items: center;
-  inline-size: 7rem; block-size: 7rem; padding: 0 0 0 0.4rem; border: 0; background: none;
-  color: var(--munio-paper); cursor: pointer; transition: color 0.2s ease;
-}
-.hcover__play svg { inline-size: 6rem; block-size: 6rem; }
-.hcover__play:hover { color: var(--munio-navy); }
-.hcover__play:focus-visible { outline: 2px solid var(--munio-paper); outline-offset: 2px; }
-.hcover__note { position: absolute; z-index: 1; inset-inline: 0; inset-block-end: 0; padding: 0.75rem 1rem; background: var(--munio-navy); color: var(--munio-paper); text-align: center; }
-.leaders__welcome { display: grid; gap: 1rem; max-inline-size: 34rem; font-size: clamp(1.1875rem, 2vw, 1.5rem); line-height: 1.6; }
 @media (min-width: 48rem) {
   .leaders__intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4rem); }
 }
@@ -98,20 +84,48 @@
 .subhc__track::-webkit-scrollbar { display: none; }
 .subhc__track:focus-visible { outline: 2px solid var(--munio-navy); outline-offset: 4px; }
 
+/* Móvil: el video es una portada de ancho completo arriba del carrusel (no una tarjeta) */
+.subhc__cover { margin-block-end: 1.5rem; }
+
 /* Móvil: una slide completa y la mitad de la siguiente (ancho = (contenedor - gap) / 1.5); imagen arriba y debajo los nombres */
 .slide { flex: 0 0 calc((100% - 0.75rem) / 1.5); display: grid; gap: 0.6rem; align-content: start; scroll-snap-align: start; }
 .slide__photo { aspect-ratio: 4 / 5; block-size: auto; }
 .slide__team { margin: 0; font: 400 1.125rem/1.15 var(--font-serif); }
 .slide__name { margin-block-start: 0.15rem; font-size: 0.875rem; font-style: italic; color: var(--munio-muted); }
 .slide__text { display: none; }
+.slide--video { display: none; }
 
-/* Escritorio: 2 slides a la vez; cada slide = imagen a la izquierda, texto a la derecha */
+/* Tablet (desde 48rem): una tarjeta a la vez (máx. 44rem) y se asoma la siguiente; imagen a la izquierda, texto a la derecha.
+   Todas las slides miden lo mismo (la de la más alta) y su fila ocupa todo ese alto: así las fotos
+   quedan al mismo nivel aunque los textos tengan distinto largo */
 @media (min-width: 48rem) {
+  .subhc__cover { display: none; }
   .subhc__track { gap: 2.5rem; }
-  .slide { flex-basis: calc((100% - 2.5rem) / 2); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem; align-items: end; }
+  .slide { flex-basis: min(100%, 44rem); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr; gap: 1.5rem; align-content: stretch; align-items: end; }
   .slide__team { font-size: clamp(1.5rem, 2.4vw, 2rem); }
   .slide__name { font-size: 1.0625rem; }
   .slide__text { display: block; margin-block-start: 0.9rem; padding-block-start: 0.9rem; border-block-start: 1px solid var(--munio-line); font-size: 1rem; color: var(--munio-muted); }
+
+  .slide--video { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .slide--video .vcover { align-self: end; }
+}
+
+/* Escritorio (desde 80rem): 2 tarjetas a la vez */
+@media (min-width: 80rem) {
+  .slide { flex-basis: calc((100% - 2.5rem) / 2); }
+}
+
+/* La portada de la tarjeta mide lo mismo que las fotos (alto = ancho de la columna de foto × 1.25).
+   Se calcula con el ancho del carrusel. Si cambias el gap del carrusel (2.5rem), el de la slide (1.5rem),
+   las columnas 5fr/6fr o los tamaños de tarjeta de arriba, ajusta estos cálculos */
+@supports (width: 1cqw) {
+  @media (min-width: 48rem) {
+    .subhc__track { container-type: inline-size; }
+    .slide--video .vcover { aspect-ratio: auto; block-size: calc((min(100cqw, 44rem) - 1.5rem) * 5 / 11 * 1.25); }
+  }
+  @media (min-width: 80rem) {
+    .slide--video .vcover { block-size: calc(((100cqw - 2.5rem) / 2 - 1.5rem) * 5 / 11 * 1.25); }
+  }
 }
 
 /* Flechas. Móvil: ligeras, a los costados y centradas con las imágenes (ancho de slide = (100vw - 2 gutters - gap) / 1.5; alto de imagen = ancho × 1.25) */

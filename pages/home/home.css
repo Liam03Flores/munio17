@@ -24,22 +24,6 @@
   .hero__inner { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
 }
 
-.hero__media { margin: 0; position: relative; }
-
-/* VIDEO (descomentar junto con el <video> y el JS):
-.hero__media { position: relative; }
-.hero__video {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-.hero__media.is-playing .hero__video { opacity: 1; }
-*/
-
 .hero__img {
   display: block;
   inline-size: 100%;
@@ -375,7 +359,14 @@
 /* ================================================================
    SPONSORS (franja delgada; se desplaza lento de izquierda a derecha)
    ================================================================ */
-.sponsors { padding-block: 1.75rem 1.5rem; color: var(--munio-navy); }
+.sponsors {
+  /* Alto de los logos por nivel: 1,4,7 grande · 2,5,8 mediano · 3,6,9 chico */
+  --logo-lg: 4rem;
+  --logo-md: 3rem;
+  --logo-sm: 2rem;
+  padding-block: 1.75rem 1.5rem;
+  color: var(--munio-navy);
+}
 .sponsors__label {
   margin: 0 0 0.9rem;
   font: 400 clamp(1.5rem, 1.1rem + 1.4vw, 2rem)/1.15 var(--font-serif);
@@ -387,16 +378,19 @@
 }
 .sponsors__track {
   display: flex;
+  align-items: center;
   inline-size: max-content;
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: sponsors-slide 40s linear infinite;
+  animation: sponsors-slide 70s linear infinite;
 }
 .sponsors__viewport:hover .sponsors__track,
 .sponsors__viewport:focus-within .sponsors__track { animation-play-state: paused; }
 .sponsors__item { flex: none; padding-inline: clamp(1.25rem, 3vw, 2.25rem); }
-.sponsors__item img { display: block; block-size: 2.5rem; inline-size: auto; }
+.sponsors__item img { display: block; block-size: var(--logo-sm); inline-size: auto; }
+.sponsors__item:nth-child(3n + 1) img { block-size: var(--logo-lg); }
+.sponsors__item:nth-child(3n + 2) img { block-size: var(--logo-md); }
 
 /* El grupo está duplicado: -50% -> 0 mueve la franja hacia la derecha sin saltos */
 @keyframes sponsors-slide {

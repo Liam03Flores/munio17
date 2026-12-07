@@ -75,6 +75,11 @@
   }
 
   function selectSection(tab) {
+        // Clicking the card that is already active goes back to the video
+    if (tab.getAttribute('aria-selected') === 'true') {
+      resetToVideo();
+      return;
+    }
     var target = tab.getAttribute('aria-controls');
     hideVideo();
     tabs.forEach(function (item) {

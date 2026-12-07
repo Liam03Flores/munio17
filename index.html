@@ -27,7 +27,6 @@
 
   <script src="shared/js/include.js" defer></script>
   <script src="shared/js/header.js" defer></script>
-  <script src="pages/home/home.js" defer></script>
 </head>
 
 <body>
@@ -49,16 +48,6 @@
         <img class="hero__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 750'%3E%3Crect width='1200' height='750' fill='%23DDE1F0'/%3E%3Ctext x='600' y='385' text-anchor='middle' font-family='sans-serif' font-size='40' fill='%23151B4F'%3EHero photo%3C/text%3E%3C/svg%3E"
             alt="MUNIO XVII hero photo (placeholder)"
             width="1200" height="750" fetchpriority="high" decoding="async">
-          <!-- VIDEO (activar cuando esté listo): la imagen se ve 3 s y luego arranca el video.
-               Pasos: 1) quitar este comentario, 2) descomentar el CSS ".hero__media" / ".hero__video"
-               (en pages/home/home.css), 3) agregar al final de index.html:
-               <script src="shared/js/hero-video.js" defer></script>
-          <video class="hero__video" muted playsinline preload="metadata" aria-hidden="true"
-                 poster="pages/home/images/index-1.png">
-            <source src="pages/home/videos/hero.webm" type="video/webm">
-            <source src="pages/home/videos/hero.mp4" type="video/mp4">
-          </video>
-          -->
         </figure>
 
         <div class="hero__body">
@@ -251,13 +240,12 @@
               <li class="sponsors__item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%204%3C/text%3E%3C/svg%3E" alt="Sponsor 4 logo (placeholder)" width="160" height="56" loading="lazy" decoding="async"></li>
               <li class="sponsors__item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%205%3C/text%3E%3C/svg%3E" alt="Sponsor 5 logo (placeholder)" width="160" height="56" loading="lazy" decoding="async"></li>
               <li class="sponsors__item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%206%3C/text%3E%3C/svg%3E" alt="Sponsor 6 logo (placeholder)" width="160" height="56" loading="lazy" decoding="async"></li>
-              <li class="sponsors__item" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%201%3C/text%3E%3C/svg%3E" alt="" width="160" height="56" loading="lazy" decoding="async"></li>
-              <li class="sponsors__item" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%202%3C/text%3E%3C/svg%3E" alt="" width="160" height="56" loading="lazy" decoding="async"></li>
-              <li class="sponsors__item" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%203%3C/text%3E%3C/svg%3E" alt="" width="160" height="56" loading="lazy" decoding="async"></li>
-              <li class="sponsors__item" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%204%3C/text%3E%3C/svg%3E" alt="" width="160" height="56" loading="lazy" decoding="async"></li>
-              <li class="sponsors__item" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%205%3C/text%3E%3C/svg%3E" alt="" width="160" height="56" loading="lazy" decoding="async"></li>
-              <li class="sponsors__item" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%206%3C/text%3E%3C/svg%3E" alt="" width="160" height="56" loading="lazy" decoding="async"></li>
-        </ul>
+              <li class="sponsors__item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%207%3C/text%3E%3C/svg%3E" alt="Sponsor 7 logo (placeholder)" width="160" height="56" loading="lazy" decoding="async"></li>
+              <li class="sponsors__item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%208%3C/text%3E%3C/svg%3E" alt="Sponsor 8 logo (placeholder)" width="160" height="56" loading="lazy" decoding="async"></li>
+              <li class="sponsors__item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%209%3C/text%3E%3C/svg%3E" alt="Sponsor 9 logo (placeholder)" width="160" height="56" loading="lazy" decoding="async"></li>
+              <li class="sponsors__item" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%207%3C/text%3E%3C/svg%3E" alt="" width="160" height="56" loading="lazy" decoding="async"></li>
+              <li class="sponsors__item" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%208%3C/text%3E%3C/svg%3E" alt="" width="160" height="56" loading="lazy" decoding="async"></li>
+              <li class="sponsors__item" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Crect width='160' height='56' fill='%23E6E8F2'/%3E%3Ctext x='80.0' y='33.333333333333336' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23151B4F'%3ELOGO%209%3C/text%3E%3C/svg%3E" alt="" width="160" height="56" loading="lazy" decoding="async"></li>        </ul>
       </div>
     </section>
 

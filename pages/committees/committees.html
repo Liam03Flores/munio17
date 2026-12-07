@@ -58,9 +58,12 @@
       <!-- Fixed-size stage on desktop (2/3 of the screen height).
            In each panel exactly one .committee has .is-selected; the others are the small photos. -->
       <div class="cstage">
-         <!-- Intro video (YouTube unlisted). It is hidden and stopped when a section card is chosen -->
+        <!-- Intro video: cover with a play icon that opens YouTube. It is hidden when a section card is chosen -->
         <div class="cvideo" id="committees-video">
-          <iframe class="cvideo__frame" src="https://www.youtube.com/embed/VIDEO_ID" title="Presentation of the MUNIO XVII committee dais" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="vcover" href="https://youtu.be/H0V7OMQuKkU" target="_blank" rel="noopener" aria-label="Watch the committees presentation video on YouTube (opens in a new tab)">
+            <img class="vcover__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Crect width='1600' height='900' fill='%23DDE1F0'/%3E%3Ctext x='800.0' y='450.0' text-anchor='middle' font-family='serif' font-size='54' fill='%23151B4F'%3EVideo cover%3C/text%3E%3C/svg%3E" alt="" width="1600" height="900" decoding="async">
+            <span class="vcover__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" focusable="false"><path d="M8.5 6v12l10-6z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
+          </a>
         </div>
         <!-- MAIN ORGANS -->
         <div class="cpanel cpanel--main" id="panel-main" role="tabpanel" aria-labelledby="tab-main" hidden>
@@ -234,12 +237,12 @@
             <button class="committee__pick" type="button">
               <img class="committee__logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23DDE1F0'/%3E%3Ctext x='300' y='212' text-anchor='middle' font-family='Arial,sans-serif' font-size='30' fill='%23151B4F'%3ELOGO%3C/text%3E%3C/svg%3E" alt="Logo of the Cámara de Senadores" width="600" height="400" loading="lazy">
               <img class="committee__photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23DDE1F0'/%3E%3Ctext x='300' y='212' text-anchor='middle' font-family='Arial,sans-serif' font-size='30' fill='%23151B4F'%3ECHAIR PHOTO%3C/text%3E%3C/svg%3E" alt="Dais of the Cámara de Senadores" width="600" height="400" loading="lazy">
-              <span class="committee__name">PLACEHOLDER</span>
+              <span class="committee__name">CS</span>
             </button>
             <!-- Rail copy shown only while this committee is selected (desktop) -->
             <span class="committee__echo" aria-hidden="true">
               <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23DDE1F0'/%3E%3Ctext x='300' y='212' text-anchor='middle' font-family='Arial,sans-serif' font-size='30' fill='%23151B4F'%3ELOGO%3C/text%3E%3C/svg%3E" alt="" width="600" height="400" loading="lazy">
-              <span class="committee__echo-name">PLACEHOLDER</span>
+              <span class="committee__echo-name">CS</span>
             </span>
             <div class="committee__info">
               <div class="committee__head">

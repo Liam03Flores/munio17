@@ -7,7 +7,7 @@
      The last value (90cqh) is the one that usually limits it: raise/lower that number. */
   --main-photo-w: min(clamp(20rem, 45cqw, 36rem), 90cqh);
   /* Mobile: size of the topic description */
-  --topic-text-size: 1.2rem;
+  --topic-text-size: 1rem;
   /* ======================= */
 
   --gap: clamp(0.75rem, 2vw, 1.5rem);
@@ -135,10 +135,23 @@
   border-top: 1px solid var(--munio-line);
 }
 
-/* Number of OTHER committees in each section (the small photos) */
+/* Mobile: while the intro video is showing, the stage is only as tall as the video */
+.committees .cstage:has(.cvideo:not([hidden])) { min-height: 0; }
+
+/* ---------- Intro video (fills the stage until a section card is chosen) ---------- */
+.committees .cvideo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.committees .cvideo[hidden] { display: none; }
+
+.committees .cvideo .vcover { block-size: 100%; aspect-ratio: auto; }   /* la portada llena el bloque del video */
+
+/* Number of small photos in the rail of each section (desktop).
+   Spanish counts 3: the selected committee is also shown in the rail (see .committee__echo). */
 .committees .cpanel--main    { --n: 3; }
 .committees .cpanel--english { --n: 4; --rail-gap: 0.5rem; }
-.committees .cpanel--spanish { --n: 2; }
+.committees .cpanel--spanish { --n: 3; }
 .committees .cpanel--french  { --n: 1; }
 
 /* Mobile: flex column of pieces, ordered with `order` (see .committee.is-selected below) */
@@ -196,7 +209,7 @@
   bottom: 0;
   padding: 0.25rem 0.4rem;
   font-family: var(--font-serif);
-  font-size: 0.75rem;
+  font-size: 0.6rem;
   line-height: 1.2;
 }
 
@@ -205,13 +218,40 @@
   outline-offset: -4px;
 }
 
+/* Rail copy of the selected committee (Spanish section only, desktop only) */
+.committees .committee__echo {
+  display: none;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  color: var(--cm-text);
+  border: 1px solid var(--munio-line);
+  border-radius: 0.125rem;
+}
+.committees .committee__echo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.committees .committee__echo-name {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.25rem 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 0.6rem;
+  line-height: 1.2;
+}
+
 /* Detail info (only for the selected committee) */
 .committees .committee__info { display: none; }
 
 .committees .committee__title {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-size: clamp(2rem, 2.6vw, 2.25rem);
   line-height: 1.15;
   color: var(--munio-navy);
   text-wrap: balance;
@@ -245,7 +285,7 @@
 .committees .topic__title {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-size: clamp(1.375rem, 1.6vw, 1.375rem);
   color: var(--munio-navy);
 }
 
@@ -321,6 +361,14 @@
     container-type: size;                   /* children size themselves with cqh / cqw */
   }
 
+  /* Intro video: same height as the stage, centered */
+  .committees .cvideo {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    margin-inline: auto;
+  }
+
   /* Selected committee on the left, the others as a rail on the right.
      The rail width makes the small photos fill the stage height exactly. */
   .committees .cpanel {
@@ -348,9 +396,10 @@
   .committees .committee__name  { font-size: clamp(0.75rem, 1.9cqh, 1.0625rem); }
   .committees .committee__title { font-size: clamp(1.2rem, 6cqh, 3rem); }
   .committees .committee__chair { font-size: clamp(0.9375rem, 2.4cqh, 1.125rem); }
-.committees .topic__title     { font-size: clamp(1.35rem, 4.2cqh, 2.25rem); }
-.committees .topic__text      { font-size: clamp(0.75rem, 3.1cqh, 1.5rem); }
-  /* Topic: text on the left, buttons side by side on the right */
+  .committees .topic__title     { font-size: clamp(1.35rem, 4.2cqh, 2.25rem); }
+  .committees .topic__text      { font-size: clamp(0.75rem, 3.1cqh, 1.5rem); }
+
+  /* Topic: text on the left, buttons on the right */
   .committees .topic {
     flex-direction: row;
     align-items: center;
@@ -390,6 +439,55 @@
     max-height: 100%;
     overflow-y: auto;
   }
+
+  /* ----- Spanish only (deliberate exception, for balance with the other sections) -----
+     The selected committee also appears in the rail, so the rail has 3 photos like Main organs.
+     The selected article dissolves so its pieces sit directly on the panel grid: [photo][text][rail]. */
+  .committees .cpanel--spanish {
+    grid-template-columns: minmax(0, var(--main-photo-w)) minmax(0, 1fr) var(--rail-w);
+  }
+
+  .committees .cpanel--spanish .committee { grid-column: 3; }
+  .committees .cpanel--spanish .committee:nth-child(1) { grid-row: 1; }
+  .committees .cpanel--spanish .committee:nth-child(2) { grid-row: 2; }
+  .committees .cpanel--spanish .committee:nth-child(3) { grid-row: 3; }
+
+  .committees .cpanel--spanish .committee.is-selected { display: contents; }
+
+  .committees .cpanel--spanish .committee.is-selected .committee__pick {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+  }
+
+  .committees .cpanel--spanish .committee.is-selected .committee__head {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(var(--main-photo-w) / 1.5);   /* same height as the photo, so the text stays centered on it */
+  }
+
+  .committees .cpanel--spanish .committee.is-selected .committee__topics {
+    grid-column: 1 / span 2;
+    grid-row: 1 / -1;
+    max-height: calc(100cqh - var(--main-photo-w) / 1.5 - 1.25rem);
+  }
+
+  .committees .cpanel--spanish .committee.is-selected .committee__echo {
+    display: block;
+    grid-column: 3;
+    width: 100%;
+    align-self: center;
+    border-color: var(--munio-navy);        /* marks the current committee */
+  }
+  .committees .cpanel--spanish .committee:nth-child(1) .committee__echo { grid-row: 1; }
+  .committees .cpanel--spanish .committee:nth-child(2) .committee__echo { grid-row: 2; }
+  .committees .cpanel--spanish .committee:nth-child(3) .committee__echo { grid-row: 3; }
+
+  .committees .committee__echo-name { font-size: clamp(0.75rem, 1.9cqh, 1.0625rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

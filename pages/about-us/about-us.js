@@ -1,6 +1,7 @@
-/* shared/js/about-us.js
+/* pages/about-us/about-us.js
    Dos comportamientos de About Us que HTML/CSS no resuelven solos:
-   1) High Commands: la portada pasa a video al pulsar play; en pantallas táctiles, un toque muestra la información de cada foto.
+   1) High Commands: en pantallas táctiles, un toque muestra la información de cada foto.
+      (El video de YouTube es un iframe en el HTML: no necesita JS.)
    2) Carrusel de Sub-High Commands: botones anterior/siguiente (el deslizamiento y el "snap" son CSS nativo).
    No hay animaciones ligadas al scroll. Cargado por: pages/about-us/about-us.html (con defer). */
 
@@ -10,21 +11,6 @@
   /* ---------- 1. High Commands ---------- */
   const leaders = document.querySelector('[data-leaders]');
   if (leaders) {
-    // Portada: al pulsar play se reemplaza por el video (ruta en data-video del .hcover) o por un aviso si aún no hay video
-    const cover = leaders.querySelector('.hcover');
-    cover.querySelector('.hcover__play').addEventListener('click', (e) => {
-      const src = cover.dataset.video;            // Cuando haya video: data-video="../../assets/video/high-command.mp4"
-      if (!src) { cover.querySelector('.hcover__note').hidden = false; return; }
-      const video = document.createElement('video');
-      video.src = src;
-      video.controls = true;
-      video.playsInline = true;
-      video.autoplay = true;
-      cover.querySelector('.hcover__img').remove();
-      e.currentTarget.remove();
-      cover.append(video);
-    });
-
     // Táctil: un toque muestra/oculta la información de cada foto (en escritorio basta hover o foco)
     if (matchMedia('(hover: none)').matches) {
       leaders.querySelectorAll('.hcard').forEach((card) => {
@@ -37,10 +23,14 @@
   const carousel = document.querySelector('[data-carousel]');
   if (carousel) {
     const track = carousel.querySelector('.subhc__track');
-    const slides = [...track.children];
-    const prev = carousel.querySelector('[data-prev]');
+        const prev = carousel.querySelector('[data-prev]');
     const next = carousel.querySelector('[data-next]');
-    const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+    // Solo cuentan las tarjetas visibles (en móvil la del video está oculta)
+    const visible = () => [...track.children].filter((el) => el.offsetParent !== null);
+    const step = () => {
+      const list = visible();
+      return list.length > 1 ? list[1].offsetLeft - list[0].offsetLeft : track.clientWidth;
+    };
     const update = () => {
       prev.disabled = track.scrollLeft <= 1;
       next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
