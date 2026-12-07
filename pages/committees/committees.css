@@ -1,205 +1,399 @@
-    /* === BASE === */
-* {
-      box-sizing: border-box;
+/* Committees page. Every rule is scoped to .committees (see architecture.md, section 7).
+   Mobile first. From 48rem up the stage has a fixed height and is sized with container units. */
+
+.committees {
+  /* ===== ADJUST HERE ===== */
+  /* Desktop: width of the projected committee photo (its height = width / 1.5).
+     The last value (90cqh) is the one that usually limits it: raise/lower that number. */
+  --main-photo-w: min(clamp(20rem, 45cqw, 36rem), 90cqh);
+  /* Mobile: size of the topic description */
+  --topic-text-size: 1.2rem;
+  /* ======================= */
+
+  --gap: clamp(0.75rem, 2vw, 1.5rem);
+  --rail-gap: var(--gap);                   /* vertical gap between the small photos (desktop) */
+  --stage-h: max(66.667svh, 30rem);
+  --cm-text: var(--munio-navy);             /* text over committee photos; change here when real photos arrive */
+  padding-bottom: clamp(2rem, 5vw, 4rem);
 }
 
-  body {
-    margin: 0;
+.committees h1,
+.committees h3,
+.committees h4,
+.committees p,
+.committees ul { margin: 0; padding: 0; }
+
+.committees .wrap {
+  width: min(100% - 2 * var(--gutter), var(--max-w));
+  margin-inline: auto;
+}
+
+/* ---------- Hero (mobile: title, logo, text; title and logo centered) ---------- */
+.committees .chero {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-areas: "title" "logo" "text";
+  justify-items: center;
+  gap: clamp(1.25rem, 4vw, 2rem);
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+.committees .chero__title {
+  grid-area: title;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  line-height: 1.05;
+  text-align: center;
+  color: var(--munio-navy);
+  text-wrap: balance;
+}
+
+.committees .chero__logo {
+  grid-area: logo;
+  width: min(70%, 16rem);
+  height: auto;
+}
+
+.committees .chero__text {
+  grid-area: text;
+  justify-self: stretch;
+  max-width: 40rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--munio-muted);
+}
+
+/* ---------- Section cards ---------- */
+.committees .ctabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.committees .ctab {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  align-content: center;
+  min-height: 3.5rem;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-sans);
+  text-align: left;
+  color: var(--munio-navy);
+  background: transparent;
+  border: 1px solid var(--munio-line);
+  border-radius: 0.125rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.committees .ctab__name { font-size: 0.9375rem; font-weight: 600; }
+
+.committees .ctab__count {
+  display: none;                            /* hidden on mobile */
+  font-size: 0.8125rem;
+  color: var(--munio-muted);
+}
+
+/* Desktop: each card draws its piece of the rule under the row; the selected card leaves it open */
+.committees .ctab::after {
+  content: "";
+  display: none;
+  position: absolute;
+  top: calc(100% + var(--gap));
+  left: calc(var(--gap) / -2);
+  right: calc(var(--gap) / -2);
+  border-top: 1px solid var(--munio-line);
+  pointer-events: none;
+}
+.committees .ctab:first-child::after { left: 0; }
+.committees .ctab:last-child::after { right: 0; }
+
+.committees .ctab:hover { border-color: var(--munio-navy); }
+
+.committees .ctab[aria-selected="true"] {
+  color: var(--munio-paper);
+  background: var(--munio-navy);
+  border-color: var(--munio-navy);
+}
+.committees .ctab[aria-selected="true"] .ctab__count { color: var(--munio-paper); opacity: 0.8; }
+.committees .ctab[aria-selected="true"]::after { display: none; }
+
+.committees .ctab:focus-visible {
+  outline: 2px solid var(--munio-navy);
+  outline-offset: 2px;
+}
+
+/* ---------- Stage ---------- */
+.committees .cstage {
+  box-sizing: border-box;
+  min-height: var(--stage-h);               /* mobile: grows with its content, no inner scroll */
+  margin-top: var(--gap);
+  padding-block: var(--gap);
+  border-top: 1px solid var(--munio-line);
+}
+
+/* Number of OTHER committees in each section (the small photos) */
+.committees .cpanel--main    { --n: 3; }
+.committees .cpanel--english { --n: 4; --rail-gap: 0.5rem; }
+.committees .cpanel--spanish { --n: 2; }
+.committees .cpanel--french  { --n: 1; }
+
+/* Mobile: flex column of pieces, ordered with `order` (see .committee.is-selected below) */
+.committees .cpanel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: var(--gap);
+}
+.committees .cpanel[hidden] { display: none; }
+
+/* Small photos: 3 per row, English 4 per row */
+.committees .committee {
+  display: block;
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+  order: 4;
+}
+.committees .cpanel--english .committee {
+  flex-basis: calc((100% - 3 * var(--gap)) / 4);
+}
+
+/* Photo button: shows the committee LOGO; the selected committee shows its CHAIR PHOTO */
+.committees .committee__pick {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  text-align: left;
+  color: var(--cm-text);
+  background: none;
+  border: 1px solid var(--munio-line);
+  border-radius: 0.125rem;
+  cursor: pointer;
+}
+
+.committees .committee__pick img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+.committees .committee__logo { object-fit: contain; }
+.committees .committee__photo { display: none; object-fit: cover; }
+.committees .committee__pick:hover .committee__logo { transform: scale(1.03); }
+
+/* Abbreviation (small photos only) */
+.committees .committee__name {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.25rem 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.committees .committee__pick:focus-visible {
+  outline: 2px solid var(--munio-navy);
+  outline-offset: -4px;
+}
+
+/* Detail info (only for the selected committee) */
+.committees .committee__info { display: none; }
+
+.committees .committee__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--munio-navy);
+  text-wrap: balance;
+}
+.committees .committee__title:focus { outline: none; }
+
+.committees .committee__chair {
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--munio-muted);
+}
+
+.committees .committee__topics { list-style: none; }
+
+/* Topic: text full width, buttons below (mobile) */
+.committees .topic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--munio-line);
+}
+
+.committees .topic__body {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.committees .topic__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  color: var(--munio-navy);
+}
+
+.committees .topic__text {
+  font-family: var(--font-serif);
+  font-size: var(--topic-text-size);
+  line-height: 1.55;
+  color: var(--munio-muted);
+}
+
+.committees .topic__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.committees .topic .btn-primary { white-space: nowrap; }
+
+/* ---------- Selected committee, mobile ----------
+   Order: name + dais, topic + buttons, chair photo (3/4 of the width), then the small photos. */
+.committees .committee.is-selected { display: contents; }
+.committees .committee.is-selected .committee__info { display: contents; }
+.committees .committee.is-selected .committee__name { display: none; }
+.committees .committee.is-selected .committee__logo { display: none; }
+.committees .committee.is-selected .committee__photo { display: block; }
+
+.committees .committee.is-selected .committee__head {
+  flex: 1 1 100%;
+  order: 1;
+}
+
+.committees .committee.is-selected .committee__topics {
+  flex: 1 1 100%;
+  order: 2;
+}
+
+.committees .committee.is-selected .committee__pick {
+  flex: 0 0 75%;
+  order: 3;
+  width: 75%;
+  margin-inline: auto;
+  border-color: transparent;
+  cursor: default;
+}
+
+/* ---------- Tablet and desktop ---------- */
+@media (min-width: 48rem) {
+  .committees .chero {
+    grid-template-columns: 2fr 3fr;
+    grid-template-areas: "logo title" "logo text";
+    justify-items: start;
+    align-content: center;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    padding-left: clamp(0rem, 6vw, 6rem);
+    min-height: calc(100svh - var(--header-offset) - 7rem);   /* hero + cards fill the first screen */
+  }
+  .committees .chero__logo { align-self: center; width: min(100%, 28rem); }
+  .committees .chero__title { align-self: end; text-align: left; }
+  .committees .chero__text { align-self: start; }
+
+  .committees .ctabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .committees .ctab__count { display: block; }
+  .committees .ctab::after { display: block; }
+  .committees .ctab[aria-selected="true"]::after { display: none; }
+
+  /* Fixed stage: never changes size, whatever the number of committees */
+  .committees .cstage {
+    height: var(--stage-h);
+    min-height: 0;
+    padding-block: 0.75rem 0;
+    border-top: 0;                          /* the rule is drawn by the cards (open under the selected one) */
+    container-type: size;                   /* children size themselves with cqh / cqw */
   }
 
-    section{
-      margin-bottom: 3vw;
-      text-align: center;
+  /* Selected committee on the left, the others as a rail on the right.
+     The rail width makes the small photos fill the stage height exactly. */
+  .committees .cpanel {
+    --rail-w: min(calc(1.5 * (100cqh - (var(--n) - 1) * var(--rail-gap)) / var(--n)), 25cqw);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--rail-w);
+    grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: var(--rail-gap);
+    height: 100%;
+    overflow: hidden;
+  }
+  .committees .cpanel--french { grid-template-columns: minmax(0, 1fr); }
+
+  .committees .committee {
+    display: flex;
+    align-items: center;
+    grid-column: 2;
+    min-height: 0;
   }
 
-    h1 {
-      color: #111666;
-      font-size: 2.8vw;
-      margin-bottom: 1vw;
-    }
+  .committees .committee__pick { flex: none; width: 100%; }
 
-    /* === SLIDER === */
-    .slider {
-      position: relative;
-      width: 92vw;
-      height: 24vw;
-      margin:  auto;
-      overflow: hidden;
-      border-radius: 1vw;
-      /*border: .2vw solid;*/
-    }
-
-    .slide-track {
-      display: flex;
-      transition: transform 0.8s ease;
-      width: 100%;
-      height: 100%;
-    }
-
-    .slide {
-      flex: 0 0 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    /*.slide_1 { background: #00171f; }
-    .slide_2 { background: #003459; }
-    .slide_3 { background: #007ea7; } cambiar cambiar
-    .slide_4 { background: #00a8e8; }
-    */
-
-    .slide-content {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0vw;
-      flex-wrap: wrap;
-      box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
-      border-radius: 10px;
-      /*border: 1px solid black;*/
-    }
-    .topics {width: 45vw;}
-    .chair { width: 35vw;}
-    .topics, .chair {
-      height: 24vw;
-      border-radius: 0.4vw;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .topics p {
-      font-size: 2vw;
-      font-weight: 500;
-      text-align: justify;
-      color: black;
-      margin-bottom: 1vw;
-      margin-inline: 2vw;
-    }
-    #committee {
-      font-size: 1.8vw;
-      font-weight: 600;
-      text-align: center;
-      color: black;
-      margin-top: 0vw;
-      letter-spacing: 0.02vw; word-spacing: 0.4vw;
-    }
-    #smaller {
-      tab-size: 0.3vw;
-    }
-    /*.chair p {
-      font-size: 1.8vw;
-      font-weight: 600;
-      text-align: center;
-      color: black;
-      margin-top: 0vw;
-      letter-spacing: 0.02vw; word-spacing: 0.4vw;
-    }*/
-
-    .topics a img {
-      width: 60%;
-      height: auto;
-      border-radius: 0.5vw;
-    }
-    .topics #double{
-      text-align: center; 
-      display: inline-block;
-      width: 104%;
-      margin-left: 4vw;
-    }
-    .topics #double a img {
-      width: 48%;
-      height: auto;
-      border-radius: 0.5vw;
-    }
-
-    .chair img {
-      width: 75%;
-      margin-bottom: 0.2vw;
-      height: auto;
-      border-radius: 0.5vw;
-    }
-    #longer img{
-      width: 75%;
-    }
-    /* === FLECHAS === */
-    .arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      /*background: aqua; cambiar cambiar*/
-      width: 3vw;
-      height: 24vw;
-      border-radius: 5px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      font-size: 1.6vw;
-      color: #00171f;
-      transition: 0.3s;
-      user-select: none;
-    }
-
-    .arrow.left {
-      left: 1vw;
-    }
-
-    .arrow.right {
-      right: 1vw;
-    }
-
-    /* === BULLETS === */
-    .bullets {
-      position: absolute;
-      bottom: 1.5vw;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 1vw;
-    }
-
-    .bullets div {
-      width: 3vw;
-      height: 0.6vw;
-      border-radius: 1vw;
-      background: rgba(192, 30, 30, 0.4);    /*cambiar cambiar*/
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .bullets .active {
-      background: lightblue;
-      width: 4vw;
-    }
-
-   @media (max-width: 750px) {
-   .slider { height: 32vw;}
-    .topics {width: 35vw;}
-  #committee {
-    font-size: 2.2vw;
+  /* Text scales with the stage height */
+  .committees .committee__name  { font-size: clamp(0.75rem, 1.9cqh, 1.0625rem); }
+  .committees .committee__title { font-size: clamp(1.2rem, 6cqh, 3rem); }
+  .committees .committee__chair { font-size: clamp(0.9375rem, 2.4cqh, 1.125rem); }
+.committees .topic__title     { font-size: clamp(1.35rem, 4.2cqh, 2.25rem); }
+.committees .topic__text      { font-size: clamp(0.75rem, 3.1cqh, 1.5rem); }
+  /* Topic: text on the left, buttons side by side on the right */
+  .committees .topic {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
   }
-  #smaller {
-    font-size: 1.7vw;
+  .committees .topic__actions { flex: none; flex-direction: column; }
+
+  /* Selected committee: photo + name on top, topics aligned with the bottom of the last small photo */
+  .committees .committee.is-selected {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1 / span var(--n);
+    grid-template-columns: minmax(0, var(--main-photo-w)) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 1.25rem var(--gap);
+    align-items: start;
   }
-    .topics p {
-      font-size: 2.1vw;
-    }
-    .chair { width: 45vw;}
-    /*
-      .topics, .chair {
-        width: 80vw;
-        height: auto;
-      }
-      .slide-content {
-        flex-direction: column;
-      }
-      .arrow {
-        width: 6vw;
-        height: 6vw;
-        font-size: 3vw;
-      }
-    }
-      */
-   }
+
+  .committees .committee.is-selected .committee__pick {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .committees .committee.is-selected .committee__head {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .committees .committee.is-selected .committee__topics {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: end;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .committees .ctab,
+  .committees .committee__pick img { transition: none; }
+  .committees .committee__pick:hover .committee__logo { transform: none; }
+}
