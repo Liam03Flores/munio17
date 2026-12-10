@@ -7,8 +7,8 @@
 **Deployment:** GitHub Pages (`https://liam03flores.github.io/munio17/`)  
 **Repository:** `https://github.com/Liam03Flores/munio17`  
 **Status:** Approved  
-**Version:** 1.4  
-**Last updated:** December 4, 2026
+**Version:** 1.5  
+**Last updated:** December 7, 2026
 
 ---
 
@@ -54,9 +54,7 @@ MUNIO_website/
 │   │   └── maintenance.html
 │   ├── home/
 │   │   ├── images/
-│   │   ├── home.css             (its HTML is the root index.html)
-│   │   └── home.js          
-│   │  
+│   │   └── home.css             (its HTML is the root index.html; Home has no JS)
 │   ├── about-us/
 │   │   ├── about-us.html
 │   │   ├── about-us.css
@@ -65,17 +63,24 @@ MUNIO_website/
 │   │   ├── gallery.html
 │   │   ├── gallery.css
 │   │   └── gallery.js           (images/ is created when real photos arrive)
-│   ├── how-to-mun/              (planned)
-│   ├── committees/              (planned)
-│   ├── register/                (planned: register.html)
-│   └── sign-in/                 (planned)
+│   ├── committees/
+│   │   ├── committees.html
+│   │   ├── committees.css
+│   │   └── committees.js        (images/ is created when real chair photos and committee logos arrive)
+│   ├── how-to-mun/
+│   │   ├── how-to-mun.html
+│   │   └── how-to-mun.css       (no JS: native <details> accordion)
+│   ├── sign-in/
+│   │   ├── sign-in.html
+│   │   ├── sign-in.css
+│   │   └── sign-in.js           (validation + POST to Google Apps Script)
 │
 ├── shared/
 │   ├── components/
 │   │   ├── header.html
 │   │   └── footer.html
 │   ├── css/
-│   │   ├── components.css       (shared UI pieces: .btn-primary, --radius-btn)
+│   │   ├── components.css       (shared UI pieces: .btn-primary, --radius-btn, .vcover)
 │   │   ├── header.css
 │   │   └── footer.css
 │   └── js/
@@ -103,6 +108,7 @@ MUNIO_website/
 - `zz_*` folders are local only. Nothing in the website may reference a file inside them. They have **no backup in GitHub**: keep an external copy.
 - `docs/` can hold lightweight Markdown; heavy references (PDFs, large images) live in `zz_moodboard/`.
 - `header.html` and `footer.html` live directly in `shared/components/`. A folder named `{{root}}pages` inside `shared/components/` is a stray created by mistake: delete it and never commit it.
+- **Note on pages built elsewhere:** two of the remaining pages (How to MUN, Register, Sign In) were worked on in a separate conversation. Their real state is not recorded here: update this tree, section 9.2 and section 13 when the documents are merged.
 
 ## 3. Directory Responsibilities
 
@@ -124,7 +130,7 @@ Each feature owns its HTML, its CSS, its JavaScript and its exclusive images. Ex
 ### 3.4 shared/
 
 - `components/`: `header.html`, `footer.html` (single canonical copy each).
-- `css/`: `header.css`, `footer.css`, `components.css`.
+- `css/`: `header.css`, `footer.css`, `components.css` (buttons and other reusable UI such as the video cover `.vcover`, used by About Us and Committees).
 - `js/`: only the scripts every page needs (`include.js`, `header.js`), each documented with purpose and dependent pages.
 
 ### 3.5 styles/
@@ -151,6 +157,7 @@ Priority order: **1) native HTML, 2) CSS, 3) JavaScript**. If HTML or CSS can so
 - Avoid libraries and dependencies; the only external script is the popover polyfill (pinned version, section 5.3).
 - A page script must do nothing (and throw no error) when its elements are missing, and must respect `prefers-reduced-motion`.
 - No scroll-linked animations and no scroll hijacking (see `design-system.md`, section 8).
+- Home has no JavaScript. Video covers (`.vcover`) are plain links and need no JS.
 
 Current JS and what depends on it:
 
@@ -158,11 +165,11 @@ Current JS and what depends on it:
 |---|---|---|
 | `shared/js/include.js` | Loads header and footer into the slots | Every page |
 | `shared/js/header.js` | Popover polyfill for old browsers + page search | Every page (after `components:loaded`) |
-| `pages/home/home.js` | Hero image → video (inactive) | Home (commented out) |
-| `pages/about-us/about-us.js` | High Command video cover (play, or "coming soon" note while there is no `data-video`), tap-to-open on touch devices, Sub-High Command carousel buttons | About Us |
+| `pages/about-us/about-us.js` | Tap-to-open on the High Command cards (touch devices) and Sub-High Commands carousel buttons (they count only the visible slides, because the video card is hidden on phones) | About Us |
 | `pages/gallery/gallery.js` | Mouse drag on the day carousel (touch scrolls natively). No arrows, no infinite scroll | Gallery |
-
-Known pending: `about-us.js` expects an `.mp4` in `data-video`. When the first YouTube unlisted link exists, adapt it to an `iframe`.
+| `pages/committees/committees.js` | Section cards as tabs. Shows the intro video cover until a section is chosen; choosing a section shows a **random** committee of it (never the current one after the first visit, tracked with `data-seen`); a small photo switches the committee; clicking the active section card goes back to the intro video; arrow keys / Home / End move between cards. The selected committee is the `.committee.is-selected` of each panel | Committees |
+| `pages/sign-in/sign-in.js` | Validation on blur, committees cannot repeat, POST to Apps Script; "Thank you" only if the script confirms `ok: true` | Sign In |
+Committees needs JS because the state (which committee is selected, the random pick, the return to the video) cannot be done with HTML or CSS alone.
 
 The website must stay maintainable by developers with limited JavaScript experience.
 
@@ -228,9 +235,9 @@ Hybrid assets: shared in `assets/`, exclusive in `pages/<feature>/images/`.
 4. **Size limit:** compress before adding to the repo. WebP or JPG, about 1600 px on the long side, 100–300 KB. Prefer SVG for logos and icons.
 5. **Never commit** originals, PSD/AI, PDFs or videos. Exception: a short, muted background MP4 under 3 MB. Originals stay in `zz_moodboard/` or an external drive.
 6. Every `<img>` has `alt`, `width`, `height`, and `loading="lazy"` unless it is above the fold.
-7. **Placeholders:** while real photos do not exist, use short inline SVG data-URIs (flat tint, same aspect ratio as the final photo) so the layout is already correct.
+7. **Placeholders:** while real photos do not exist, use short inline SVG data-URIs (flat tint, same aspect ratio as the final photo, with a centered text such as `LOGO MUNIO`, `CHAIR PHOTO`, `LOGO` or `Video cover`) so the layout is already correct.
 
-**Video policy.** Long videos are uploaded to YouTube as **Unlisted** ("No listado", not "Private") and embedded with an `iframe`. Google Drive is only for the client to hand over files: it does not work inside `<video src>`.
+**Video policy.** Videos are uploaded to YouTube as **Unlisted** ("No listado", not "Private"); nothing is stored in the repo. Videos that have copyrighted music **cannot be embedded** (YouTube shows "This video is unavailable"), so they are shown as a **video cover**: a cover image with a play icon (`.vcover`, shared in `components.css`) that opens the video on YouTube in a new tab (`target="_blank" rel="noopener"`, with an `aria-label` that says so). The cover image can be a placeholder, a file in the page's `images/`, or the YouTube thumbnail (`https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg`). Google Drive is only for the client to hand over files. Videos currently exist only in About Us (High Commands and Sub-High Commands) and Committees (intro). Home has no video.
 
 **Client material.** Logos: SVG, vector PDF or transparent PNG ≥ 2000 px, in three versions (full, white, letters only). Photos: original JPG/PNG, ≥ 1600 px on the long side (2400 px for covers), never sent through regular WhatsApp (it compresses). Names in lowercase with hyphens (`secretary-general.jpg`). Videos: MP4 1080p, uploaded to YouTube as Unlisted; only the link is sent.
 
@@ -244,7 +251,7 @@ Why: the first push was 402 MiB because originals were tracked. After moving the
 |---|---|---|
 | Tokens | `styles/variables.css` | Colors, fonts, gutter, max width, header height |
 | Base | `styles/global.css` | Reset, body background, `.visually-hidden`, `.skip-link` |
-| Shared components | `shared/css/` | Header, footer, buttons and other reusable UI |
+| Shared components | `shared/css/` | Header, footer, buttons, video cover and other reusable UI |
 | Feature | `pages/<feature>/<feature>.css` | Only that page |
 
 Load order in every page `<head>`: `variables.css` → `global.css` → `header.css` → `components.css` → `footer.css` → page CSS.
@@ -252,14 +259,18 @@ Load order in every page `<head>`: `variables.css` → `global.css` → `header.
 Rules:
 
 - Use tokens (`var(--munio-navy)`), never repeated hex values.
-- Do not define the same component in two files (a duplicate `.btn-primary` once caused a conflict).
+- Do not define the same component in two files (a duplicate `.btn-primary` once caused a conflict). A component used by two or more pages lives in `components.css` (example: `.vcover`).
+- **No `!important`.** Fix conflicts with selectors (parent + class, `:not()`), never with `!important`.
+- **The `hidden` attribute and `display`:** an author rule such as `.panel { display: grid }` with the same specificity as `.panel[hidden] { display: none }` wins if it comes later. Give the `[hidden]` rule more specificity, or put `:not([hidden])` in the display rule.
 - BEM-like class names: `block__element--modifier` (`faq__item`, `site-nav__item`).
-- Each page wraps its content in a class (`.about`, `.gallery`) and scopes its rules to it.
+- Each page wraps its content in a class (`.about`, `.gallery`, `.committees`) and scopes its rules to it.
 - **Specificity:** a scoped reset such as `.about p { margin: 0 }` beats a single class like `.mission__text { margin-inline: auto }`. Use parent + class (`.about .mission__text`).
 - **Wide screens:** side margins of a centered layout go on the container, never as padding of a grid column. Otherwise the column collapses on wide screens or at 80% zoom (this broke Gallery once).
-- **Local color variables** for text over photos: `--hc-text` (High Command cards) and `--gl-text` (Gallery cards), defined on the component wrapper so the color can change in one place.
-- Useful techniques already in use: `grid-template-areas` (Gallery bento), `scroll-snap` (carousels), `svh` + `--header-offset` (hero height), `text-wrap: balance` (long titles).
-- Mobile first; breakpoints with `min-width` in `rem` (`48rem` for page layouts, `56rem` is the header switch).
+- **Fixed-height blocks:** the Committees stage on desktop has a fixed height and is a size container (`container-type: size`); its content is sized with container units (`cqh`, `cqw`) so it looks the same at any browser zoom. On mobile the same block has only a `min-height` and grows with its content (no inner scroll). Container units are wrapped in `@supports (width: 1cqw)` when a fallback matters.
+- **Level sibling cards:** to keep sibling cards of different text length at the same level, make them all as tall as the tallest and let their row fill that height (`grid-template-rows: 1fr`, `align-items: end`); do not let each card size its own row.
+- **Local color variables** for text over photos: `--hc-text` (High Command cards), `--gl-text` (Gallery cards) and `--cm-text` (Committees), defined on the component wrapper so the color can change in one place. Other adjustable values (`--main-photo-w`, `--topic-text-size`, `--logo-lg/md/sm`) sit at the top of their rule with a comment.
+- Useful techniques already in use: `grid-template-areas` (Gallery bento, hero of Committees), `scroll-snap` (carousels), `svh` + `--header-offset` (hero height), `text-wrap: balance` (long titles), `:has()` (Committees stage on mobile), `display: contents` (to order the pieces of a card on mobile).
+- Mobile first; breakpoints with `min-width` in `rem` (`48rem` for page layouts, `56rem` is the header switch, `80rem` for the two-card carousel).
 - Respect `prefers-reduced-motion` for every animation.
 
 Current tokens:
@@ -308,15 +319,14 @@ The site lives under `/munio17/`, not at the domain root. **Never use paths star
 
 | Route | File | Status | Notes |
 |---|---|---|---|
-| `/` | `index.html` | Built | Home |
+| `/` | `index.html` | Built | Home (9 sponsors in 3 size levels; no video) |
 | any missing URL | `404.html` | Built | Served by GitHub Pages |
 | `/pages/maintenance/maintenance.html` | `pages/maintenance/maintenance.html` | Built | "Under construction" page |
-| `/pages/about-us/about-us.html` | `pages/about-us/about-us.html` | Built | Placeholder content; header link updated |
-| `/pages/gallery/gallery.html` | `pages/gallery/gallery.html` | Built | Placeholder content and links (`href="#"`); header link updated |
-| `/pages/how-to-mun/how-to-mun.html` | — | Planned | Points to maintenance for now |
-| `/pages/committees/committees.html` | — | Planned | Points to maintenance for now |
-| `/pages/register/register.html` | — | Planned | Points to maintenance for now |
-| `/pages/sign-in/sign-in.html` | — | Planned | Points to maintenance for now |
+| `/pages/about-us/about-us.html` | `pages/about-us/about-us.html` | Built | Placeholder content; two video covers (links to YouTube) |
+| `/pages/gallery/gallery.html` | `pages/gallery/gallery.html` | Built | Placeholder content and links (`href="#"`) |
+| `/pages/committees/committees.html` | `pages/committees/committees.html` | Built | Placeholder content, links and video id; header, footer and Home links updated |
+| `/pages/how-to-mun/how-to-mun.html` | `pages/how-to-mun/how-to-mun.html` | Built | Resources accordion; document links are `href="#"` ("Coming soon") until the PDFs exist |
+| `/pages/sign-in/sign-in.html` | `pages/sign-in/sign-in.html` | Built | Sign In (registration) form → Google Sheets; header, search and Home links updated |
 | Privacy notice | external | Temporary | MUNIO notice commented out; school notice: `https://ioriente.edu.mx/es/privacy` |
 
 **Temporary redirection:** the links of unfinished pages (in `header.html`, `footer.html`, `index.html`) point to `pages/maintenance/maintenance.html`. When a page is built, change **only** its link (find/replace the old target; in `header.html` there are two places per page). Do not create a redirect mechanism.
@@ -337,7 +347,7 @@ Caveats:
 
 ### 9.4 Testing checklist
 
-Local (server) → check at 360 px, 768 px and 1280 px → check at 80% zoom and at widths of 1800 px or more → push → open the live URL (Ctrl+Shift+R) → type a wrong URL (404) → test on a phone.
+Local (server) → check at 360 px, 768 px and 1280 px → check at 80% zoom (and 67%) and at widths of 1800 px or more → push → open the live URL (Ctrl+Shift+R) → type a wrong URL (404) → test on a phone.
 
 ---
 
@@ -353,8 +363,8 @@ git commit -m "feat(about-us): add About Us page" -m "- bullet 1
 git push
 ```
 
-- Commit style: `type(scope): summary` (`feat`, `fix`, `refactor`, `docs`) with a short bulleted body.
-- Use `git mv` to move files so history is kept.
+- Commit style: `type(scope): summary` (`feat`, `fix`, `refactor`, `docs`, `chore`) with a short bulleted body.
+- Use `git mv` to move files so history is kept, and `git rm` to delete files that are no longer used.
 - `git status` must show nothing from `zz_*` and no heavy files before committing.
 - GitHub Pages rebuilds in about a minute. **No `--force`**: history was reset once and is now stable.
 
@@ -367,7 +377,7 @@ git push
 ### 10.3 Rules
 
 1. Read this document before structural changes; read `design-system.md` before visual changes.
-2. No frameworks. No JavaScript without a clear need.
+2. No frameworks. No JavaScript without a clear need. No `!important`.
 3. One canonical header and footer.
 4. Do not move or delete files without checking references.
 5. Architecture-only migrations do not change visuals.
@@ -375,15 +385,17 @@ git push
 
 ### 10.4 AI collaboration rules
 
-Any AI assistant working on MUNIO must: inspect the real tree before creating files; follow the responsibilities above; not invent folders; not add JavaScript without need; preserve existing visual decisions; report affected references; and never assume a file exists without checking.
+Any AI assistant working on MUNIO must: inspect the real tree before creating files; follow the responsibilities above; not invent folders, files or content (if something is not in these documents, ask); not add JavaScript without need; preserve existing visual decisions; report affected references; and never assume a file exists without checking.
 
 Working agreements with the developer (Liam):
 
 - Answers in Spanish; site copy in English.
-- Save credits: send snippets or only the changed code. When delivering 4 files or fewer, send each file individually in the chat (no zip).
+- Save credits: send snippets or only the changed code. When delivering 4 files or fewer, send each file individually in the chat (no zip). When only part of an HTML file changes, give the first and last line of the region to replace (and the new code); give CSS and JS complete when asked.
+- Liam edits the files himself and sends them back: return the code **with his edits**, never from an older copy.
 - If a request says "like the attached image" and no image is attached, do not execute it: remind that no image is attached.
 - Do not read or process `docs/notes.md` (personal notes).
 - Placeholders everywhere (lorem ipsum, SVG blocks) until the client delivers real content.
+- When a page is finished: give the commit steps and update the context files that changed (not README unless asked).
 
 ---
 
@@ -397,8 +409,9 @@ Working agreements with the developer (Liam):
 6. A single `<h1>`; wrap the page in its class and scope all rules to it.
 7. Replace the page's link in `header.html` (menu and search), footer and Home (from maintenance to the real file).
 8. Add the route to the table in section 9.2.
-9. Test with a server, at 360 / 768 / 1280 px, at 80% zoom, and in the live URL. Check for horizontal overflow.
-10. Update `architecture.md` and `design-system.md` when the page introduces a new pattern.
+9. If the page has a video, use the shared `.vcover` (cover + play icon linking to YouTube); never embed videos with music.
+10. Test with a server, at 360 / 768 / 1280 px, at 80% zoom (and 67%), and in the live URL. Check for horizontal overflow.
+11. Update `architecture.md` and `design-system.md` when the page introduces a new pattern.
 
 ---
 
@@ -412,24 +425,26 @@ Principles: **simplicity, maintainability, independence, consistency, minimal Ja
 
 ## 13. Open Decisions and Pending Items
 
-**Resolved since v1.2:** page JS lives in each page's folder; `global.css` is real and linked; About Us and Gallery built; `data-include` uses the component's file path; video policy defined (YouTube Unlisted).
+**Resolved since v1.4:** Committees built; videos are shown as covers that open YouTube (embeds are blocked by music rights); Home has no video or JS; `.vcover` is shared in `components.css`; no `!important`; Home sponsors are 9 logos in 3 size levels.
 
 **Pending:**
 
 | Item | Note |
 |---|---|
-| Pages not built | how-to-mun, committees, register, sign-in |
-| `about-us.js` video | Adapt to a YouTube `iframe` when the first unlisted link exists |
-| `home.js` | Inactive; move to `pages/home/` when the hero video is activated |
-| Hero video location | Create `pages/home/videos/` only if a short background MP4 (< 3 MB) is used |
-| Logo for MUNIO XVII | `logo-16.png` is provisional; request the vector logo (SVG) in three versions |
+| Pages not built | how-to-mun, register, sign-in. Two of the remaining pages were worked on in a separate conversation: record their real state when documents are merged |
+| Video links and covers | Replace `VIDEO_ID_*` in the cover links (Committees intro, High Commands, Sub-High Commands; YouTube unlisted) and the placeholder cover images (a file or the YouTube thumbnail) |
+| Committees content | Real chair photos, committee logos, Background and Logo links, topics and descriptions. Abbreviations: Cámara de Senadores is `PLACEHOLDER`, SCJN to confirm for Suprema Corte de Justicia, DAPCP full name to confirm. General Assembly has 2 topics without description; the others 1 topic with a 2-line description |
+| Logo for MUNIO XVII | `logo-16.png` is provisional; request the vector logo (SVG) in three versions. The hero of Committees shows a `LOGO MUNIO` placeholder |
 | Rename `Logo_IO.png`, `logo_MUNIO.png` | Dedicated task, update references, mind case |
 | `.btn-outline` (Sign In) | Still a pill; change to `--radius-btn` |
 | `typography.css` | Empty; fill or delete |
-| Sponsors marquee | No pause control (WCAG 2.2.2); pauses only on hover/focus |
+| Sponsors marquee | 9 placeholder logos (levels: 1,4,7 large · 2,5,8 medium · 3,6,9 small; keep a multiple of 3 per group). No pause control (WCAG 2.2.2); pauses only on hover/focus |
 | Open Graph tags | Link previews for WhatsApp/Instagram |
 | Backup of `zz_*` folders | Not in GitHub; keep an external copy |
-| Placeholders | `mun@example.com`, `[Year]`, `[##]` speakers, "XXX MXN", "More than 400 delegates", sponsor logos, hero and 404 images, "16 years" in the Vision text, About Us and Gallery photos, names and links |
+| Placeholders | `mun@example.com`, `[Year]`, `[##]` speakers, "XXX MXN", "More than 400 delegates", sponsor logos, hero and 404 images, "16 years" in the Vision text, About Us, Gallery and Committees photos, names and links, topics text |
+| Document links in How to MUN | Replace each `href="#"` with the Google Drive link (add `target="_blank" rel="noopener noreferrer"`); "Coming soon" becomes "PDF"/"PNG" by itself |
+| Flags shared by two pages | Move `pages/maintenance/images/flags/` to `assets/flags/` (used by Maintenance and Sign In) in a dedicated task |
+| Sign In placeholders | Real schedule, exact Google Maps embed, confirm Grade options and the "we will contact you" text |
 
 ---
 
@@ -439,10 +454,23 @@ Principles: **simplicity, maintainability, independence, consistency, minimal Ja
 
 ---
 
+## 14. Sign In backend (Google Sheets)
+
+- Sheet "Sign In Database", tab "Sign In" (if the tab is missing the script uses the first tab). Row 1: Date | Last names | First names | School | Grade | Email | Phone | 1st committee | 2nd committee | 3rd committee.
+- Google Apps Script bound to the sheet (Extensions > Apps Script), deployed as a web app: execute as the owner (Liam), access "Anyone". The `/exec` URL is the `ENDPOINT` constant in `sign-in.js`.
+- `doPost` validates (honeypot, empty fields, email, three different committees), appends one row as plain text and replies JSON `{ ok }`. `doGet` only answers a status message.
+- The page reads the reply (no `no-cors`) and shows "Thank you" only when `ok` is true; on error or after 20 s it keeps the data and shows a message.
+- After ANY change to the script: Deploy > Manage deployments > Edit > New version. Otherwise the old version keeps running.
+- The sheet is private (owner and client only). It stores phone numbers of students: do not share it more widely.
+- Known limit: a connection cut right after saving can lead to a duplicate row (filter by email).
+
+
 ## Changelog
 
 | Version | Date | Change |
 |---|---|---|
+| 1.6 | 2026-12-09 | Sign In and How to MUN built; Register removed (Sign In is the registration page); Apps Script backend documented; routes, JS table and pending items updated |
+| 1.5 | 2026-12-07 | Committees page built (HTML, CSS, JS; random committee per section, intro video cover, fixed-height desktop stage with container units); video policy changed: videos with music are covers that open YouTube (`.vcover` shared in `components.css`), About Us embeds removed; Home video and `home.js` removed; Home sponsors in 3 size levels; About Us carousel reworked (video card, tablet one card, same-height cards); CSS rules: no `!important`, `hidden` vs `display`, fixed-height blocks with container units, level sibling cards; working agreements updated; pending items refreshed |
 | 1.4 | 2026-12-04 | About Us and Gallery built; page JS moved into page folders (policy unified, `shared/js` only `include.js` and `header.js`); `data-include` uses file path and `header-slot`/`footer-slot`; `global.css` real and in the load order; specificity and wide-screen CSS rules; local color variables; video policy and client-material formats; placeholder rule; git commit style; testing at 80% zoom; new-page checklist rewritten; working agreements; open items refreshed (includes the intermediate 1.3 changes) |
 | 1.2 | 2026-11-21 | New tree (no `zz_ignore`; three ignored `zz_*` folders); routes table; loader adopted and documented; `404.html` and `<base>` strategy; maintenance page; asset size rules; git and deploy procedure; new-page checklist; open decisions refreshed |
 | 1.1 | 2026-11-17 | Subpath rule, kebab-case rationale, open decisions section |

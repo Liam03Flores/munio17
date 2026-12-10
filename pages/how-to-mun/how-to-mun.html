@@ -1,202 +1,140 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="../../">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How To MUN | MUNIO</title>
-   <link rel="stylesheet" href="../nb_footer.css">
-    <link rel="stylesheet" href="../../shared/css/header.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to MUN | MUNIO XVII</title>
+  <meta name="description" content="Guides, rules of procedure and committee resources to prepare for MUNIO XVII, in English, Spanish and French.">
+  <meta name="theme-color" content="#FDFCF9">
+  <link rel="icon" href="../../assets/logo-window.png" type="image/png">
 
-   <link rel="stylesheet" href="how-to-mun.css">
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap">
+
+  <!-- Orden: tokens -> base -> componentes globales -> página. Rutas desde pages/how-to-mun/ -->
+  <link rel="stylesheet" href="../../styles/variables.css">
+  <link rel="stylesheet" href="../../styles/global.css">
+  <link rel="stylesheet" href="../../shared/css/header.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="../../shared/css/footer.css">
+  <link rel="stylesheet" href="how-to-mun.css">
+
+  <script src="../../shared/js/include.js" defer></script>
+  <script src="../../shared/js/header.js" defer></script>
 </head>
-<body>
-      <script>
-    function openMenu() {
-      document.getElementById("menu").style.height = "100%";
-    }
-    function closeMenu() {
-      document.getElementById("menu").style.height = "0%";
-    }
-</script>
-<section class="container">
-    <img class="bar" src="../all.photos/navbar.png" alt="">
-    <div class="navbar">
-        <a href="../gallery/gallery.html">&nbsp Gallery  &nbsp</a>
-        <a href="../how_to_mun/htm.html" >&nbsp How to MUN &nbsp</a>
-          <a href="../index.html" class="centre"> &nbsp    &nbsp</a>
-          <a href="../committees/cmts.html">&nbsp Committees &nbsp</a>
-          <!--<a href="../sign_up/s_up.html">&nbsp Sign Up &nbsp</a> -->
-          <a class="smedia" target="_blank" href="https://www.instagram.com/munio.official/"><i class="fab fa-instagram fa-lg"></i></a>
-          <a class="smedia" target="_blank" href="https://www.tiktok.com/@munio.official"><i class="fab fa-tiktok fa-lg"></i></a>
-          <a class="smedia" target="_blank" href="https://mail.google.com/mail/?view=cm&fs=1&to=munio@ioriente.edu.mx"><i class="fa-regular fa-envelope fa-lg"></i></a>    
-    </div>
-</section>
-    
-  <section class="menu-top"> 
-    <a href="../index.html"><img src="../all.photos/16-navbar.png" width="100%"></a>
-    <img id="small-navbar"   src="../all.photos/small-navbar.png" width="100%">
-    <span id="icon" onclick="openMenu()">&#9776;</span>
-  </section>
-  <section id="menu">
-    <a class="closebtn" onclick="closeMenu()">&times;</a>
-    <article class="menu-content">
-      <a href="../index.html">Home</a>
-      <a href="../how_to_mun/htm.html">How to MUN</a>
-      <a href="../committees/cmts.html">Committees</a>
-      <!--<a href="sign_up/s_up.html">Sign Up</a>-->
-      <a href="../gallery/gallery.html">Gallery</a>   
-      <a class="sm" target="_blank" href="https://www.instagram.com/munio.official/"><i class="fab fa-instagram fa-lg"></i></a>
-      <a class="sm" target="_blank" href="https://www.tiktok.com/@munio.official"><i class="fab fa-tiktok fa-lg"></i></a>
-    </article>
-  </section>
 
-    <div id="mySidenav1" class="sidenav"> 
-      <div id="side_container">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeAll()">&times;</a> 
-        <a href="htm_files/DELEGATES GUIDE MUNIO 16.pdf" target="_blank"  download><img src="htm_photos/protocols_btns/en_btn.jpg" alt="english"></a> 
-        <a href="htm_files/GUÍA DE DELEGADOS MUNIO 16.pdf" target="_blank" download><img src="htm_photos/protocols_btns/es_btn.jpg" alt="español"></a> 
-        <a href="htm_files/GUIDE DES DÉLÉGUÉS MUNIO 16.pdf" target="_blank" download><img src="htm_photos/protocols_btns/fr_btn.jpg" alt="francais"></a> 
-        <p>Here you can find the delegates guides in differentes languages. Remember that some committees have scpecific rules and regulations</p> 
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-include="shared/components/header.html" class="header-slot"></div>
+
+  <!-- TODO: cada documento es un enlace con href="#" (se ve como "Coming soon").
+       Cuando exista el PDF/PNG en Google Drive, cambia solo el href y agrega
+       target="_blank" rel="noopener noreferrer". El texto "PDF"/"PNG" y el icono aparecen solos. -->
+  <main id="main" class="howto">
+    <div class="howto__inner">
+
+      <header class="howto__head">
+        <h1 class="howto__title">How to MUN</h1>
+        <p class="howto__deck">Model United Nations (MUN) is an academic simulation where students take on the role of diplomats, representing different countries and debating global issues. Here you will find every document you need to prepare for MUNIO XVII.</p>
+
+        <ol class="steps" aria-label="How to use these resources">
+          <li>Read the Delegate’s Guide to learn the basics of the model.</li>
+          <li>Find the protocol of your committee: the general one, or a special one if your committee has its own.</li>
+          <li>Download your committee’s logo to use as the background of your Position Paper.</li>
+        </ol>
+      </header>
+
+      <div class="howto__list">
+
+        <!-- 1. Special Guides: Delegate's Guide en los tres idiomas -->
+        <details class="res" name="resources" open>
+          <summary>
+            <span class="res__title">Special Guides</span>
+            <span class="res__desc">The Delegate’s Guide, in the three languages of the model.</span>
+          </summary>
+          <div class="res__body">
+            <ul class="docs">
+              <li><a class="doc" href="#"><span class="doc__name" lang="en">English</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name" lang="es">Español</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name" lang="fr">Français</span></a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 2. Protocols: protocolo general en tres idiomas -->
+        <details class="res" name="resources">
+          <summary>
+            <span class="res__title">Protocols</span>
+            <span class="res__desc">The general protocol for committees that follow the standard procedure, in three languages.</span>
+          </summary>
+          <div class="res__body">
+            <ul class="docs">
+              <li><a class="doc" href="#"><span class="doc__name" lang="en">English</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name" lang="es">Español</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name" lang="fr">Français</span></a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 3. Special Protocols: un documento por comité con procedimiento propio -->
+        <details class="res" name="resources">
+          <summary>
+            <span class="res__title">Special Protocols</span>
+            <span class="res__desc">Protocols for the committees whose procedure and dynamics differ from the rest.</span>
+          </summary>
+          <div class="res__body">
+            <ul class="docs">
+              <li><a class="doc" href="#"><span class="doc__name">ICJ<small>International Court of Justice</small></span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">INTERPOL<small>International Criminal Police Organization</small></span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">CS<small lang="es">Cámara de Senadores</small></span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">SCJN<small lang="es">Suprema Corte de Justicia</small></span></a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 4. Isologotype: logo PNG por comité -->
+        <details class="res" name="resources">
+          <summary>
+            <span class="res__title">Isologotype</span>
+            <span class="res__desc">The logo of your committee as a PNG, ready to use as the background of your Position Paper.</span>
+          </summary>
+          <div class="res__body">
+            <ul class="docs docs--grid docs--png">
+              <li><a class="doc" href="#"><span class="doc__name">GA</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">SC</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">ECOSOC</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">ICJ</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">HRC</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">WHO</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">UNEP</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">UNWOMEN</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">INTERPOL</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">CS</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">SCJN</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">DAPCP</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">UNICEF</span></a></li>
+            </ul>
+          </div>
+        </details>
+        
+        <!-- Tarjeta nueva: cambia título, descripción y la lista de documentos -->
+        <details class="res" name="resources">
+          <summary>
+            <span class="res__title">New Resources</span>
+            <span class="res__desc">Short description of this set of documents.</span>
+          </summary>
+          <div class="res__body">
+            <ul class="docs">
+              <li><a class="doc" href="#"><span class="doc__name">Document name</span></a></li>
+              <li><a class="doc" href="#"><span class="doc__name">Another document</span></a></li>
+            </ul>
+          </div>
+        </details>
       </div>
     </div>
+  </main>
 
-  <div id="mySidenav2" class="sidenav" >
-    <div id="side_container">
-      <a href="javascript:void(0)" class="closebtn" onclick="closeAll()">&times;</a>
-      <a href="htm_files/PROTOCOL MUNIO 16.pdf" target="_blank"  download><img src="htm_photos/protocols_btns/en_btn.png" alt="english"></a>
-      <a href="htm_files/PROTOCOLO MUNIO 16.pdf" target="_blank"  download><img src="htm_photos/protocols_btns/es_btn.jpg" alt="español"></a>
-      <a href="htm_files/PROTOCOLE MUNIO 16.pdf" target="_blank"  download><img src="htm_photos/protocols_btns/fr_btn.jpg" alt="francais"></a>
-      <p>In this section you have the protocol for some committes in the three official languages of MUNIO. Below this section you would find the protocols for unique committees.</p>  
-    </div>  
-  </div>
-
-  <div id="mySidenav3" class="sidenav">
-    <div id="side_container">
-      <a href="javascript:void(0)" class="closebtn" onclick="closeAll()">&times;</a>
-      <a href="htm_files/PROTOCOL ICJ MUNIO 16.pdf" target="_blank"  download>International Court of Justice</a>
-      <a href="htm_files/PROTOCOL INTERPOL MUNIO 16.pdf" target="_blank"  download>INTERPOL</a>
-      <a href="htm_files/PROTOCOLO CS MUNIO 16.pdf" target="_blank"  download>Cámara de Senadores</a>
-      <a href="htm_files/PROTOCOLO SCJN MUNIO 16.pdf" target="_blank"  download>Suprema Corte de Justicia de la Naciones</a>
-      <p>Here you have the protocol for unique committees, that has different procedures and dynamics than others</p>  
-    </div>
-  </div>
-
-  <div id="mySidenav4" class="sidenav">
-    <div id="side_container">
-      <a href="javascript:void(0)" class="closebtn" onclick="closeAll()">&times;</a>
-      <p>&nbsp&nbsp&nbsp Isologotypes</p>  
-      <p>Main Organs</p>
-      <a href="htm_photos/isotypes/1.png">General Assembly</a>
-      <a href="htm_photos/isotypes/2.png">Security Council</a>
-      <a href="htm_photos/isotypes/3.png">Economic and Social Council</a>
-      <a href="htm_photos/isotypes/4.png">International Court of Justice</a>
-      <p>Committes in English</p>
-      <a href="htm_photos/isotypes/5.png">Human Rights Council</a>
-      <a href="htm_photos/isotypes/6.png">World Health Organization</a>
-      <a href="htm_photos/isotypes/7.png">United Nations Environment Programme</a>
-      <a href="htm_photos/isotypes/8.png">UN Women</a>
-      <a href="htm_photos/isotypes/9.png">INTERPOL</a>
-      <a href="htm_photos/isotypes/10.png">Organization for the Prohibition of Chemical Weapons</a>
-      <p>Comites en Español</p>
-      <a href="htm_photos/isotypes/11.png">Cámara de Senadores</a>
-      <a href="htm_photos/isotypes/12.png">Suprema Corte de Justicia de la Nación</a>
-      <a href="htm_photos/isotypes/13.png">Departamento de Asuntos Políticos y Consolidación de la Paz</a>
-      <p>Comité en Français</p>
-      <a href="htm_photos/isotypes/14.png">UNICEF</a>
-    </div>
-  </div>
-
-  <div id="mySidenav5" class="sidenav">
-    <a href="javascript:void(0)" class="closebtn" onclick="closeAll()">&times;</a>
-    <a href="#">Documentos</a>
-    <a href="#">Protocolos</a>
-    <a href="#">Guías</a>
-    <a href="#">Recursos</a>
-  </div>
-
-  <div id="mySidenav6" class="sidenav">
-    <a href="javascript:void(0)" class="closebtn" onclick="closeAll()">&times;</a>
-    <a href="#">Documentos</a>
-    <a href="#">Protocolos</a>
-    <a href="#">Guías</a>
-    <a href="#">Recursos</a>
-  </div>
-
-
-<div class="container-content">
-    <!-- Resources section (LEFT) -->
-    <section class="resources">
-      <h1>Resources</h1>
-      <br>
-      <div class="grid">
-        <div class="card">
-          <span onclick="openNav('mySidenav1')">
-            <img src="htm_photos/special_guides.jpg" alt="Delegates Guide">
-          </span>
-        </div>
-        <div class="card">
-          <span onclick="openNav('mySidenav2')">
-          <img src="htm_photos/protocols.jpg" alt="Protocols">
-          </span>
-        </div>
-        <div class="card">
-          <span onclick="openNav('mySidenav3')">
-          <img src="htm_photos/special_protocols.jpg" alt="Special Protocols">
-          </span>
-        </div>
-        <div class="card">
-          <span onclick="openNav('mySidenav4')">
-          <img src="htm_photos/isologotype.jpg" alt="isologotype">
-          </span>
-        </div>
-        <!--<div class="card">
-          <span onclick="openNav('mySidenav5')">
-          <img src="" alt="United Nations BGs">
-          </span>
-        </div>  
-        <div class="card">
-          <span onclick="openNav('mySidenav6')">
-          <img src="htm_photos/protocols.png" alt="Protocols">
-          </span>
-        </div>                      
-      </div>-->
-    </section>
-
-    <!-- Info section (RIGHT) -->
-    <section class="info">
-      <h1>How To MUN</h1>
-      <p>
-        Model United Nations (MUN) is an academic simulation where students take on the role of diplomats, representing different countries and debating global issues.
-        <br><br>
-        This guide is designed for new and experienced delegates who want to understand procedures, improve their performance, and make the most out of every conference.
-        <br><br>
-        Explore the resources, select your language, and start learning step by step.
-      </p>
-    </section>
-    
-</div>
-<footer>
-  <section>
-    <a href="https://ioriente.edu.mx/es/privacy"target="_blank"> Aviso de privacidad</a>
-    <img src="../all.photos/logo_MUNIO.png"> <img src="../all.photos/Logo_IO.png">
-  </section>
-</footer>
-  <script>
-    function closeAll() {
-      document.getElementById("mySidenav1").style.width = "0";
-      document.getElementById("mySidenav2").style.width = "0";
-      document.getElementById("mySidenav3").style.width = "0";
-      document.getElementById("mySidenav4").style.width = "0";
-      document.getElementById("mySidenav5").style.width = "0";
-      document.getElementById("mySidenav6").style.width = "0";
-    }
-
-    function openNav(id) {
-      closeAll();
-      document.getElementById(id).style.width = "65%";
-    }
-  </script>
-
+  <div data-include="shared/components/footer.html" class="footer-slot"></div>
 </body>
 </html>

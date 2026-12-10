@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In | MUNIO XVII</title>
+  <meta name="description" content="Sign in as a delegate of MUNIO XVII and choose your three preferred committees.">
+  <meta name="theme-color" content="#FDFCF9">
+  <link rel="icon" href="../../assets/logo-window.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap">
+
+  <!-- Orden: tokens -> base -> componentes globales -> página. Rutas desde pages/sign-in/ -->
+  <link rel="stylesheet" href="../../styles/variables.css">
+  <link rel="stylesheet" href="../../styles/global.css">
+  <link rel="stylesheet" href="../../shared/css/header.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="../../shared/css/footer.css">
+  <link rel="stylesheet" href="sign-in.css">
+
+  <script src="../../shared/js/include.js" defer></script>
+  <script src="../../shared/js/header.js" defer></script>
+  <script src="sign-in.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-include="shared/components/header.html" class="header-slot"></div>
+
+  <main id="main" class="signin">
+
+    <!-- Fila superior de banderas (hacia la derecha) -->
+    <div class="flags" aria-hidden="true">
+      <div class="flags__viewport">
+        <ul class="flags__track flags__track--right">
+          <li class="flags__item"><img src="../maintenance/images/flags/us.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/gb.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/fr.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/cn.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/ru.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/de.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/jp.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/in.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/br.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/mx.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/us.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/gb.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/fr.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/cn.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/ru.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/de.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/jp.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/in.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/br.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/mx.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="signin__body">
+      <div class="signin__inner">
+
+        <!-- Título y textos. Móvil: arriba de todo. Escritorio: columna izquierda, arriba -->
+        <div class="signin__head">
+          <h1 class="signin__title">Sign In</h1>
+          <p class="signin__deck">Tell us who you are and choose three different committees, in order of preference. All fields are required.</p>
+          <p class="signin__note">We will contact you shortly by email or phone to let you know which committee you have been assigned to. Please double-check your email and phone number before you submit, since that is how we will reach you.</p>
+        </div>
+
+        <!-- Formulario. Escritorio: columna derecha, misma altura que la izquierda, con scroll interno -->
+        <div class="signin__form-col">
+          <div class="panel">
+            <form id="signin-form" action="#" method="post" novalidate>
+
+              <fieldset class="form__group">
+                <legend class="visually-hidden">Your information</legend>
+
+                <div class="form__row form__row--2">
+                  <div class="field">
+                    <label class="field__label" for="last-names">Last names</label>
+                    <input class="field__control" id="last-names" name="lastNames" type="text" autocomplete="family-name" maxlength="80" required aria-describedby="last-names-error">
+                    <p class="field__error" id="last-names-error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="first-names">First names</label>
+                    <input class="field__control" id="first-names" name="firstNames" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="first-names-error">
+                    <p class="field__error" id="first-names-error" hidden></p>
+                  </div>
+                </div>
+
+                <div class="form__row form__row--school">
+                  <div class="field">
+                    <label class="field__label" for="school">School</label>
+                    <input class="field__control" id="school" name="school" type="text" autocomplete="organization" maxlength="120" required aria-describedby="school-error">
+                    <p class="field__error" id="school-error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="grade">Grade</label>
+                    <select class="field__control" id="grade" name="grade" required aria-describedby="grade-error">
+                      <option value="" selected disabled>Select…</option>
+                      <optgroup label="Middle School">
+                        <option>1st Middle School</option>
+                        <option>2nd Middle School</option>
+                        <option>3rd Middle School</option>
+                      </optgroup>
+                      <optgroup label="High School">
+                        <option>1st High School</option>
+                        <option>2nd High School</option>
+                        <option>3rd High School</option>
+                      </optgroup>
+                    </select>
+                    <p class="field__error" id="grade-error" hidden></p>
+                  </div>
+                </div>
+
+                <div class="form__row form__row--2">
+                  <div class="field">
+                    <label class="field__label" for="email">Email</label>
+                    <input class="field__control" id="email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-error">
+                    <p class="field__error" id="email-error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="phone">Phone number</label>
+                    <input class="field__control" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required aria-describedby="phone-hint phone-error">
+                    <p class="field__hint" id="phone-hint">10 digits, e.g. 222 123 4567</p>
+                    <p class="field__error" id="phone-error" hidden></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form__group">
+                <legend class="form__legend">Committee preferences</legend>
+                <p class="field__hint">Each committee can only be chosen once.</p>
+
+                <div class="field">
+                  <label class="field__label" for="committee1">1st Committee Option</label>
+                  <select class="field__control" id="committee1" name="committee1" required aria-describedby="committee1-error">
+                    <option value="" selected disabled>Select a committee…</option>
+                    <option>GA</option>
+                    <option>SC</option>
+                    <option>ECOSOC</option>
+                    <option>ICJ</option>
+                    <option>HRC</option>
+                    <option>WHO</option>
+                    <option>UNEP</option>
+                    <option>UNWOMEN</option>
+                    <option>INTERPOL</option>
+                    <option>CS</option>
+                    <option>SCJN</option>
+                    <option>DAPCP</option>
+                    <option>UNICEF</option>
+                  </select>
+                  <p class="field__error" id="committee1-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="committee2">2nd Committee Option</label>
+                  <select class="field__control" id="committee2" name="committee2" required aria-describedby="committee2-error">
+                    <option value="" selected disabled>Select a committee…</option>
+                    <option>GA</option>
+                    <option>SC</option>
+                    <option>ECOSOC</option>
+                    <option>ICJ</option>
+                    <option>HRC</option>
+                    <option>WHO</option>
+                    <option>UNEP</option>
+                    <option>UNWOMEN</option>
+                    <option>INTERPOL</option>
+                    <option>CS</option>
+                    <option>SCJN</option>
+                    <option>DAPCP</option>
+                    <option>UNICEF</option>
+                  </select>
+                  <p class="field__error" id="committee2-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="committee3">3rd Committee Option</label>
+                  <select class="field__control" id="committee3" name="committee3" required aria-describedby="committee3-error">
+                    <option value="" selected disabled>Select a committee…</option>
+                    <option>GA</option>
+                    <option>SC</option>
+                    <option>ECOSOC</option>
+                    <option>ICJ</option>
+                    <option>HRC</option>
+                    <option>WHO</option>
+                    <option>UNEP</option>
+                    <option>UNWOMEN</option>
+                    <option>INTERPOL</option>
+                    <option>CS</option>
+                    <option>SCJN</option>
+                    <option>DAPCP</option>
+                    <option>UNICEF</option>
+                  </select>
+                  <p class="field__error" id="committee3-error" hidden></p>
+                </div>
+              </fieldset>
+
+              <!-- Honeypot: invisible para personas; los bots lo llenan y el script descarta el envío -->
+              <div class="trap" aria-hidden="true">
+                <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+
+              <div class="form__actions">
+                <button class="btn-primary form__submit" type="submit">Sign In</button>
+                <p class="form__status" id="signin-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+
+            <!-- Mensaje de éxito: reemplaza al formulario -->
+            <section class="success" id="signin-success" tabindex="-1" aria-labelledby="success-title" hidden>
+              <h2 class="success__title" id="success-title">Thank you, <span id="signin-name"></span>.</h2>
+              <p class="success__text">We received your sign-in and your three committee preferences. The organizing team will review it and get in touch with you.</p>
+              <a class="btn-primary" href="../../index.html">Back to home</a>
+            </section>
+          </div>
+        </div>
+
+        <!-- Horario y mapa. Escritorio: columna izquierda, debajo del título -->
+        <div class="signin__info">
+          <section aria-label="Event schedule">
+            <img class="signin__schedule" width="640" height="320" loading="lazy" alt="Event schedule (placeholder)"
+                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 320'%3E%3Crect width='640' height='320' fill='%23DDE1F0'/%3E%3Ctext x='320' y='170' text-anchor='middle' font-family='sans-serif' font-size='28' font-weight='600' fill='%23151B4F'%3ESchedule%3C/text%3E%3C/svg%3E">
+          </section>
+
+          <section aria-labelledby="map-title">
+            <h2 class="signin__subtitle" id="map-title">Where to find us</h2>
+            <!-- TODO: reemplazar src por el embed exacto (Google Maps > Compartir > Insertar un mapa) -->
+            <iframe class="signin__map" title="Map showing Instituto Oriente, Puebla" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps?q=Instituto+Oriente,+Puebla&amp;output=embed"></iframe>
+          </section>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Fila inferior de banderas (hacia la izquierda) -->
+    <div class="flags" aria-hidden="true">
+      <div class="flags__viewport">
+        <ul class="flags__track flags__track--left">
+          <li class="flags__item"><img src="../maintenance/images/flags/ca.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/au.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/za.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/eg.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/sa.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/ar.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/kr.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/id.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/it.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item"><img src="../maintenance/images/flags/ng.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/ca.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/au.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/za.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/eg.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/sa.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/ar.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/kr.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/id.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/it.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+          <li class="flags__item" aria-hidden="true"><img src="../maintenance/images/flags/ng.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <div data-include="shared/components/footer.html" class="footer-slot"></div>
+</body>
+</html>

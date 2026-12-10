@@ -1,0 +1,215 @@
+/* pages/sign-in/sign-in.css
+   Página Sign In: banderas arriba y abajo, título + horario + mapa a la izquierda y formulario con
+   líneas a la derecha (con scroll interno en escritorio y tablet).
+   Cargado por: pages/sign-in/sign-in.html. Usa tokens de styles/variables.css
+   y .btn-primary de shared/css/components.css. Todo va dentro de .signin. */
+
+.signin { color: var(--munio-navy); }
+
+/* ---------- Banderas (mismo recurso que maintenance, más anchas y con menos redondeo) ---------- */
+.signin .flags { padding-block: clamp(1rem, 3vw, 1.75rem); }
+.signin .flags__viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.signin .flags__track { display: flex; inline-size: max-content; margin: 0; padding: 0; list-style: none; }
+.signin .flags__item { flex: none; padding-inline: clamp(0.5rem, 1.2vw, 0.85rem); }
+.signin .flags__item img {
+  display: block;
+  inline-size: clamp(4.75rem, 10vw, 6.25rem);
+  block-size: auto;
+  aspect-ratio: 3 / 2;              /* más alargadas que el 4 / 3 de maintenance */
+  object-fit: cover;
+  border-radius: 0.125rem;          /* esquina de fotos y tarjetas */
+}
+/* Tablet y escritorio: banderas menos altas, misma proporción (72 x 48 px) */
+@media (min-width: 48rem) {
+  .signin .flags { padding-block: 1rem; }
+  .signin .flags__item img { inline-size: 4.5rem; }
+}
+/* Cada grupo está duplicado: -50% <-> 0 da un bucle sin saltos */
+.signin .flags__track--right { animation: signin-flags-right 80s linear infinite; }
+.signin .flags__track--left  { animation: signin-flags-left 80s linear infinite; }
+@keyframes signin-flags-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes signin-flags-left  { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .signin .flags__track { animation: none; inline-size: auto; flex-wrap: wrap; justify-content: center; }
+  .signin .flags__item[aria-hidden="true"] { display: none; }
+  .signin .flags__viewport { mask-image: none; }
+}
+
+/* ---------- Layout ----------
+   Móvil (< 48rem): una columna centrada, en este orden: título -> formulario -> horario y mapa.
+   Tablet y escritorio (>= 48rem, 768 px incluido): dos columnas.
+     Izquierda: título y textos, y debajo horario y mapa.
+     Derecha: formulario, que ocupa toda la altura de la izquierda y hace scroll por dentro.
+   Los márgenes laterales van en el contenedor, nunca como padding de una columna. */
+.signin__body { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.signin__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "form"
+    "info";
+  gap: 2rem;
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.signin__head { grid-area: head; min-inline-size: 0; text-align: center; }
+.signin__form-col { grid-area: form; min-inline-size: 0; }
+.signin__info { grid-area: info; display: grid; gap: 2rem; min-inline-size: 0; text-align: center; }
+
+@media (min-width: 48rem) {
+  .signin__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "head form"
+      "info form";
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    row-gap: 2rem;
+    align-items: start;
+    max-inline-size: var(--max-w);
+  }
+  .signin__head,
+  .signin__info { text-align: start; }
+  /* El formulario no aporta altura: toma la de la columna izquierda y hace scroll por dentro */
+  .signin__form-col { position: relative; align-self: stretch; min-block-size: 32rem; }
+  .signin .panel { position: absolute; inset: 0; overflow-y: auto; }
+}
+
+.signin .signin__title {
+  margin: 0 0 0.75rem;
+  font: 400 clamp(2rem, 1.2rem + 2.4vw, 3rem)/1.1 var(--font-serif);
+  text-wrap: balance;
+}
+.signin .signin__deck,
+.signin .signin__note {
+  max-inline-size: 36rem;
+  margin: 0 auto 1rem;
+  color: var(--munio-muted);
+  text-wrap: pretty;
+}
+.signin .signin__deck { font: 400 1.125rem/1.55 var(--font-serif); }
+.signin .signin__note { margin-block-end: 0; font: 400 1rem/1.6 var(--font-serif); }
+@media (min-width: 48rem) {
+  .signin .signin__deck,
+  .signin .signin__note { margin-inline: 0; }
+}
+.signin .signin__subtitle {
+  margin: 0 0 0.75rem;
+  font: 400 clamp(1.25rem, 1rem + 0.8vw, 1.5rem)/1.2 var(--font-serif);
+}
+.signin .signin__schedule {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: 0.125rem;
+}
+.signin .signin__map {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--munio-line);
+  border-radius: 0.125rem;
+}
+
+/* ---------- Panel del formulario (tinte plano, "algo transparente") ----------
+   container-type: los campos pasan a dos columnas según el ancho del panel, no el de la pantalla. */
+.signin .panel {
+  --field-placeholder: #3A56B8;   /* azul con contraste AA (aprox. 5.7:1) sobre el panel */
+  position: relative;
+  container-type: inline-size;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--munio-line);
+  border-radius: 0.125rem;
+  background: rgba(7, 11, 26, 0.02);   /* #3A56B8 al 10 %; prueba 0.06 (más claro) o 0.16 (más marcado) */
+}
+
+.signin .form__group {
+  display: grid;
+  gap: 1.25rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.signin .form__group + .form__group { margin-block-start: 2rem; }
+.signin .form__legend {
+  inline-size: 100%;
+  margin-block-end: 0.25rem;
+  padding: 0 0 0.5rem;
+  border-block-end: 1px solid var(--munio-line);
+  font: 400 1.25rem/1.2 var(--font-serif);
+}
+.signin .form__row { display: grid; gap: 1.25rem 1.5rem; }
+@container (min-width: 28rem) {
+  .signin .form__row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .signin .form__row--school { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}
+
+/* ---------- Campos con línea ---------- */
+.signin .field { display: grid; gap: 0.25rem; align-content: start; min-inline-size: 0; }
+.signin .field__label { font: 500 0.875rem/1.3 var(--font-sans); }
+.signin .field__control {
+  inline-size: 100%;
+  min-block-size: 2.75rem;                 /* área táctil >= 44 px */
+  padding: 0.5rem 0;
+  border: 0;
+  border-block-end: 1px solid var(--munio-navy);
+  border-radius: 0;
+  background: transparent;
+  color: var(--munio-navy);
+  font: 400 1rem/1.4 var(--font-sans);     /* 16 px: iOS no hace zoom al enfocar */
+}
+.signin .field__control:focus-visible { outline: 2px solid var(--munio-navy); outline-offset: 2px; }
+.signin .field__control:-webkit-autofill {
+  -webkit-text-fill-color: var(--munio-navy);
+  box-shadow: 0 0 0 100rem rgb(240 240 243) inset;   /* tapa el azul con un gris plano (no es sombra visual) */
+}
+.signin .field__control[aria-invalid="true"] { border-block-end-width: 3px; }   /* el error no depende solo del color */
+
+.signin select.field__control {
+  appearance: none;
+  padding-inline-end: 1.75rem;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151B4F' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.1rem center / 1.25rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.signin select.field__control:required:invalid { color: var(--munio-muted); }   /* "Select…" se ve como sugerencia */
+.signin select.field__control option,
+.signin select.field__control optgroup { color: var(--munio-navy); }
+.signin select.field__control option:disabled { color: var(--munio-muted); }
+
+.signin .field__hint { margin: 0; color: var(--munio-muted); font: 400 1rem/1.4 var(--font-serif); }
+.signin .field__error { margin: 0; font: 600 0.875rem/1.35 var(--font-sans); }
+
+/* ---------- Honeypot (fuera de pantalla, no usa display:none para que los bots lo vean) ---------- */
+.signin .trap { position: absolute; inset-inline-start: -9999px; inline-size: 1px; block-size: 1px; overflow: hidden; }
+
+/* ---------- Envío y estados ----------
+   Móvil: botón de ancho completo y mensajes centrados. Escritorio y tablet: a la izquierda. */
+.signin .form__actions { display: grid; justify-items: center; gap: 0.75rem; margin-block-start: 1.75rem; }
+.signin .form__submit { inline-size: 100%; justify-content: center; cursor: pointer; }
+.signin .form__submit:disabled,
+.signin .form__submit:disabled:hover { background: var(--munio-navy); color: var(--munio-paper); opacity: 0.6; cursor: wait; }
+.signin .form__status { margin: 0; font: 500 0.9375rem/1.4 var(--font-sans); text-align: center; }
+@media (min-width: 40rem) {
+  .signin .form__actions { justify-items: start; }
+  .signin .form__submit { inline-size: auto; }
+  .signin .form__status { text-align: start; }
+}
+
+.signin .success { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+.signin .success:focus-visible { outline: 2px solid var(--munio-navy); outline-offset: 6px; }
+.signin .success__title { margin: 0; font: 400 clamp(1.5rem, 1.1rem + 1.4vw, 2rem)/1.2 var(--font-serif); }
+.signin .success__text { max-inline-size: 34rem; margin: 0; color: var(--munio-muted); font: 400 1.125rem/1.6 var(--font-serif); }
+@media (min-width: 48rem) {
+  .signin .success { justify-items: start; text-align: start; }
+}
+
+/* Debe ir al final: gana a los display de arriba cuando un elemento tiene hidden */
+.signin [hidden] { display: none; }
