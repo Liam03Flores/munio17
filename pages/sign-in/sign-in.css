@@ -1,6 +1,6 @@
 /* pages/sign-in/sign-in.css
    Página Sign In: banderas arriba y abajo, título + horario + mapa a la izquierda y formulario con
-   líneas a la derecha (con scroll interno en escritorio y tablet).
+   líneas a la derecha.
    Cargado por: pages/sign-in/sign-in.html. Usa tokens de styles/variables.css
    y .btn-primary de shared/css/components.css. Todo va dentro de .signin. */
 
@@ -42,7 +42,7 @@
    Móvil (< 48rem): una columna centrada, en este orden: título -> formulario -> horario y mapa.
    Tablet y escritorio (>= 48rem, 768 px incluido): dos columnas.
      Izquierda: título y textos, y debajo horario y mapa.
-     Derecha: formulario, que ocupa toda la altura de la izquierda y hace scroll por dentro.
+     Derecha: formulario, que ocupa toda la altura de la izquierda.
    Los márgenes laterales van en el contenedor, nunca como padding de una columna. */
 .signin__body { padding-block: clamp(1.5rem, 4vw, 3rem); }
 .signin__inner {
@@ -74,9 +74,6 @@
   }
   .signin__head,
   .signin__info { text-align: start; }
-  /* El formulario no aporta altura: toma la de la columna izquierda y hace scroll por dentro */
-  .signin__form-col { position: relative; align-self: stretch; min-block-size: 32rem; }
-  .signin .panel { position: absolute; inset: 0; overflow-y: auto; }
 }
 
 .signin .signin__title {

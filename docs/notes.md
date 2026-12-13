@@ -29,6 +29,24 @@ Is it the "biggest" in puebla?
             (en minúsculas y con guiones, por ejemplo secretary-general.jpg)
         
 
+12.11.2026 - finished website
+    what's missing:
+        Home:       sponsors logos
+        Gallery:    specific photos for each day and dates for each photo; staffs team photos;
+        How To Mun: Delegates Guides (3); Protocols (3); Special Protocols(3); Dress Code and other guides, Do we have isologotypes?
+        About Us:   Foreign Affairs photo
+        Committees: Chairs Photo; Chairs Subject, Chairs Video Cover
+        Sign In:    Schedule Photo
+
+
+        Home:       
+        Gallery:    
+        How To Mun: Other Guides...
+        About Us:   
+        Committees:
+
+        Header: search btn
+        Footer: bigger logos, Privacy Notice MUNIO
 
 
 

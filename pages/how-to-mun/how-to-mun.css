@@ -21,7 +21,7 @@
   gap: 2.5rem;
   max-inline-size: var(--max-w);
   margin-inline: auto;
-  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter);
+  padding: clamp(2rem, 4vw, 3rem) var(--gutter) clamp(2rem, 6vw, 4.5rem);
 }
 .howto__head,
 .howto__list { min-inline-size: 0; }

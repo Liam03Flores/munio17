@@ -43,25 +43,13 @@
     showCommittee(panel, pool[Math.floor(Math.random() * pool.length)]);
   }
 
-  // Hide the video and stop it (removing the src stops playback; the address is kept in data-src)
+  // The intro video is a cover with a link: it is only shown or hidden
   function hideVideo() {
-    if (!video || video.hidden) return;
-    video.hidden = true;
-    var frame = video.querySelector('iframe');
-    if (frame && frame.getAttribute('src')) {
-      frame.setAttribute('data-src', frame.getAttribute('src'));
-      frame.removeAttribute('src');
-    }
+    if (video) video.hidden = true;
   }
 
-  // Show the video again, from the start
   function showVideo() {
-    if (!video) return;
-    var frame = video.querySelector('iframe');
-    if (frame && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
-      frame.setAttribute('src', frame.getAttribute('data-src'));
-    }
-    video.hidden = false;
+    if (video) video.hidden = false;
   }
 
   // Back to the start: no section selected, every panel hidden, video visible

@@ -35,8 +35,7 @@
    Nombre y puesto dentro de la imagen, sin fondo ni capa. Color de las letras: cambia solo --hc-text
    (azul MUNIO: var(--munio-navy) | negro: #000 | blanco: var(--munio-paper)).
    Móvil: una debajo de otra (feed); la información se abre con un toque */
-.hcards { --hc-text: var(--munio-navy); display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
-.hcard { position: relative; aspect-ratio: 6 / 7; overflow: hidden; border-radius: 0.125rem; cursor: pointer; }
+.hcards { --hc-text: #ffffff; display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }.hcard { position: relative; aspect-ratio: 6 / 7; overflow: hidden; border-radius: 0.125rem; cursor: pointer; }
 .hcard img { position: absolute; inset: 0; block-size: 100%; border-radius: 0; }
 .hcard:focus-visible { outline: 2px solid var(--munio-navy); outline-offset: 3px; }
 
