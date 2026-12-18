@@ -1,30 +1,64 @@
 /* pages/error-404/error-404.css
-   Página 404: imagen a la izquierda, texto alineado a la izquierda (no centrado) a la derecha.
+   Página 404: imagen a la izquierda, texto alineado a la izquierda en escritorio.
+   En móvil: todo centrado y equilibrado para mejor legibilidad y ergonomía táctil.
    Cargado por: 404.html (en la raíz, porque GitHub Pages exige ese nombre y lugar). */
 
 .error {
   display: grid;
   align-items: center;
-  /* Pantalla menos header: el footer queda justo fuera de la vista (scroll mínimo, natural) */
   min-block-size: calc(100svh - var(--header-h));
   color: var(--munio-navy);
 }
+
 .error__inner {
   display: grid;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(2rem, 5vw, 3.5rem);
   align-items: center;
   inline-size: 100%;
   max-inline-size: var(--max-w);
   margin-inline: auto;
-  padding: clamp(1.5rem, 5vw, 4rem) var(--gutter);
-}
-@media (min-width: 56rem) {
-  .error__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4rem); }
-  .error__media { order: -1; justify-self: end; }   /* imagen a la izquierda en laptop, pegada hacia el centro */
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter);
 }
 
-.error__media { margin: 0; inline-size: 85%; justify-self: center; }   /* móvil: debajo del texto, 85 % del ancho */
-@media (min-width: 56rem) { .error__media { inline-size: 100%; max-inline-size: 32rem; } }
+/* --- Contenido de texto (Móvil: centrado y alineado) --- */
+.error__body {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1.125rem;
+  max-inline-size: 32rem;
+  margin-inline: auto;
+}
+
+.error__title {
+  margin: 0;
+  font: 400 clamp(1.75rem, 1rem + 2.4vw, 2.5rem)/1.15 var(--font-serif);
+  text-wrap: balance;
+}
+
+.error__text {
+  margin: 0 0 0.5rem;
+  color: var(--munio-muted);
+  font: 400 1.125rem/1.6 var(--font-serif);
+  text-wrap: pretty;
+}
+
+/* Botón más grande y cómodo para tocar (mejor práctica UI en móvil y escritorio) */
+.error__body .btn-primary {
+  padding: 0.95rem 2rem;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* --- Imagen (Móvil: debajo del texto, centrada) --- */
+.error__media {
+  margin: 0;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  justify-self: center;
+}
+
 .error__img {
   display: block;
   inline-size: 100%;
@@ -34,15 +68,22 @@
   border-radius: 0.375rem;
 }
 
-.error__body { display: grid; justify-items: start; gap: 1rem; max-inline-size: 32rem; }
-.error__title {
-  margin: 0;
-  font: 400 clamp(1.75rem, 1rem + 2.4vw, 2.5rem)/1.15 var(--font-serif);
-  text-wrap: balance;
-}
-.error__text {
-  margin: 0 0 0.5rem;
-  color: var(--munio-muted);
-  font: 400 1.125rem/1.6 var(--font-serif);
-  text-wrap: pretty;
+/* --- Escritorio (Laptop / pantallas medianas+) --- */
+@media (min-width: 56rem) {
+  .error__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .error__body {
+    justify-items: start;
+    text-align: left;
+    margin-inline: 0;
+  }
+
+  .error__media {
+    order: -1;
+    justify-self: end;
+    max-inline-size: 32rem;
+  }
 }
