@@ -171,15 +171,14 @@
 }
 
 /* Etiqueta e icono de descarga generados por CSS: "PDF" por defecto, "PNG" en .docs--png */
-.howto .doc::after {
-  content: "DOCS";
+/* Enlaces CON documento: solo el ícono de abrir en otra pestaña */
+.howto .doc:not([href="#"])::after {
+  content: "";
   flex: none;
-  padding-inline-end: 1.5rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151B4F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") no-repeat right center / 1.125rem;
-  font: 500 0.8125rem/1 var(--font-sans);
-  letter-spacing: 0.06em;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151B4F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") no-repeat center / contain;
 }
-.howto .docs--png .doc::after { content: "PNG"; }
 
 /* Mientras el enlace sea "#": fila en gris, "Coming soon" y sin clic. Debe ir después de las reglas de arriba */
 .howto .doc[href="#"] { color: var(--munio-muted); pointer-events: none; }
